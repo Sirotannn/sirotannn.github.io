@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>投资复盘中心 · 工作台</title>
 <script>
-(function(){var ok=false;try{ok=sessionStorage.getItem('inv_auth')==='ok';}catch(e){}try{if(window.name==='inv_auth_ok')ok=true;}catch(e){}if(!ok){location.replace('index.html');}})();
+(function(){var ok=false;try{ok=sessionStorage.getItem('inv_auth')==='ok';}catch(e){}try{if(window.name==='inv_auth_ok')ok=true;}catch(e){}try{if(document.cookie.indexOf('inv_remember=ok')!==-1)ok=true;}catch(e){}if(!ok){location.replace('index.html');}})();
 </script>
 <style>
 :root{
@@ -97,6 +97,7 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
   document.getElementById('logout').onclick = function(){
     try{ sessionStorage.removeItem('inv_auth'); }catch(e){}
     try{ window.name = ''; }catch(e){}
+    try{ document.cookie = 'inv_remember=ok; max-age=0; path=/'; }catch(e){}
     location.replace('index.html');
   };
   function show(key){

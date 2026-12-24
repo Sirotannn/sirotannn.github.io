@@ -40,7 +40,7 @@ button.go:disabled{opacity:.6;cursor:wait}
     <button class="go" id="go" type="submit">进入复盘中心</button>
     <div class="err" id="err"></div>
   </form>
-  <div class="foot">仅供个人复盘，不构成投资建议<br>会话关闭后需重新输入</div>
+  <div class="foot">仅供个人复盘，不构成投资建议<br>登录后 30 天内免重复输入</div>
 </div>
 <script>
 window.__PW_HASH__ = 'd4d6860077fe618c9b29676c54b49097ed97cc64ce06d4c6719be3908aafa3ce';
@@ -48,6 +48,7 @@ window.__PW_HASH__ = 'd4d6860077fe618c9b29676c54b49097ed97cc64ce06d4c6719be3908a
   function authed(){
     try{ if(sessionStorage.getItem('inv_auth') === 'ok') return true; }catch(e){}
     try{ if(window.name === 'inv_auth_ok') return true; }catch(e){}
+    try{ if(document.cookie.indexOf('inv_remember=ok') !== -1) return true; }catch(e){}
     return false;
   }
   if(authed()){ location.replace('app.html'); return; }
@@ -121,6 +122,7 @@ window.__PW_HASH__ = 'd4d6860077fe618c9b29676c54b49097ed97cc64ce06d4c6719be3908a
       if(h.toLowerCase()===target){
         try{ sessionStorage.setItem('inv_auth','ok'); }catch(e){}
         try{ window.name = 'inv_auth_ok'; }catch(e){}
+        try{ document.cookie = 'inv_remember=ok; max-age=2592000; path=/; Secure; SameSite=Lax'; }catch(e){}
         location.replace('app.html');
       }else{
         err.textContent='密码不正确，请重试';
