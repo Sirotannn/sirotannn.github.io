@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>投资复盘中心 · 总览 Dashboard</title>
+<script>(function(){try{if(window.self===window.top&&sessionStorage.getItem('inv_auth')!=='ok'){location.replace('../index.html');}}catch(e){}})();</script>
+<style>
+:root{
+  --ink:#2f2b28;--sub:#7d766f;--muted:#a79f97;
+  --cream:#f7f1e9;--cream-2:#fbf7f1;--canvas:#eef2f7;--card:#fff;
+  --line:#e8e3dc;--coral:#e98a5b;--coral-2:#f6b48f;--coral-soft:#fdeee6;
+  --purple:#8e7cc3;--purple-soft:#f0ecfb;--blue:#7b9cc8;--blue-soft:#eaf1f9;
+  --green:#79b493;--green-soft:#eaf5ee;--rose:#e58c9b;--rose-soft:#fdeef1;
+  --up:#d9534f;--down:#3f9e72;--shadow:0 6px 20px rgba(47,43,40,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--canvas);color:var(--ink);-webkit-font-smoothing:antialiased;display:flex;min-height:100vh}
+/* ── sidebar ── */
+.side{width:228px;flex:none;background:var(--cream);border-right:1px solid #ece5da;padding:26px 16px 18px;display:flex;flex-direction:column;gap:22px;min-height:100vh;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:0 6px}
+.brand .mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(145deg,var(--coral),var(--coral-2));display:grid;place-items:center;color:#fff;font-weight:700;font-size:17px;box-shadow:0 4px 10px rgba(233,138,91,.28)}
+.brand b{font-size:15px;letter-spacing:.3px}
+.brand small{display:block;font-size:10px;color:var(--muted);font-weight:400;margin-top:1px}
+.profile{display:flex;align-items:center;gap:10px;background:var(--cream-2);border:1px solid #ece4d9;border-radius:13px;padding:10px}
+.avatar{width:38px;height:38px;border-radius:50%;background:linear-gradient(140deg,#e9b08f,#c97f5e);display:grid;place-items:center;color:#fff;font-size:14px;font-weight:600;flex:none;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.profile b{font-size:12.5px;display:block}.profile span{font-size:10.5px;color:var(--sub)}
+.nav{display:flex;flex-direction:column;gap:3px}
+.nav .lbl{font-size:10px;color:var(--muted);letter-spacing:1.6px;padding:0 12px 6px;text-transform:uppercase}
+.nav button{display:flex;align-items:center;gap:10px;border:0;background:transparent;border-radius:11px;padding:10px 12px;font-size:13px;color:#6d655e;cursor:pointer;text-align:left;width:100%;transition:.16s;font-family:inherit}
+.nav button:hover{background:#efe7dc;color:var(--ink)}
+.nav button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 2px 8px rgba(47,43,40,.07)}
+.nav button i{width:17px;height:17px;display:grid;place-items:center;font-style:normal;font-size:14px;opacity:.8}
+.nav button.on i{opacity:1;color:var(--coral)}
+.side-foot{margin-top:auto;border-top:1px solid #e7ded2;padding-top:14px;font-size:10.5px;color:var(--muted);line-height:1.7}
+.side-foot b{color:var(--sub);font-weight:600}
+/* ── main ── */
+.main{flex:1;min-width:0;padding:24px 30px 44px;max-width:1500px;margin:0 auto;width:100%}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.crumb{font-size:12px;color:var(--muted)}.crumb b{color:var(--sub);font-weight:500}
+.pills{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:4px;margin-left:auto;box-shadow:var(--shadow)}
+.pills button{border:0;background:transparent;border-radius:18px;padding:7px 15px;font-size:12px;color:var(--sub);cursor:pointer;font-family:inherit;transition:.16s;white-space:nowrap}
+.pills button:hover{color:var(--ink);background:var(--cream)}
+.pills button.on{background:var(--ink);color:#fff;font-weight:600}
+.top .date{font-size:12px;color:var(--sub);background:#fff;border:1px solid var(--line);border-radius:18px;padding:7px 13px;white-space:nowrap}
+.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.hero h1{font-size:29px;font-weight:700;letter-spacing:-.6px;line-height:1.2}
+.hero h1 em{font-style:normal;color:var(--coral)}
+.hero p{font-size:12.5px;color:var(--sub);margin-top:6px}
+.hero .tag{display:inline-flex;align-items:center;gap:6px;background:var(--coral-soft);color:#b5653c;border-radius:18px;padding:7px 13px;font-size:11.5px;font-weight:600}
+.hero .tag i{width:7px;height:7px;border-radius:50%;background:var(--coral);font-style:normal}
+/* kpi */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px 17px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c,var(--coral))}
+.kpi .toprow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kpi .lab{font-size:11.5px;color:var(--sub);display:flex;align-items:center;gap:7px}
+.kpi .ico{width:24px;height:24px;border-radius:8px;background:var(--cb,var(--coral-soft));display:grid;place-items:center;font-size:12px;color:var(--c,var(--coral))}
+.kpi .v{font-size:26px;font-weight:700;letter-spacing:-.8px;margin-top:9px;font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:13px;font-weight:500;color:var(--sub);margin-left:3px}
+.kpi .foot{font-size:10.5px;color:var(--muted);margin-top:4px;line-height:1.5}
+.up{color:var(--up)!important}.down{color:var(--down)!important}
+/* grid */
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:16px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:18px 20px;box-shadow:var(--shadow)}
+.card h3{font-size:14.5px;font-weight:650;display:flex;align-items:center;gap:9px}
+.card h3 .dot{width:8px;height:8px;border-radius:50%;background:var(--coral)}
+.card h3 small{font-size:11px;color:var(--muted);font-weight:400;margin-left:auto}
+.card .desc{font-size:11px;color:var(--sub);line-height:1.7;margin:7px 0 12px}
+.chartbar{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 8px}
+.chartbar button{border:1px solid var(--line);background:#fff;border-radius:15px;padding:5px 11px;font-size:10.5px;color:var(--sub);cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:5px;transition:.15s}
+.chartbar button:hover{border-color:var(--coral)}
+.chartbar button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.chartbar button i{width:7px;height:7px;border-radius:50%;display:inline-block}
+.chartbar .clr{border:0;background:transparent;color:var(--muted)}
+.chartbox{height:300px;min-height:260px;position:relative}
+.rings{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+.ring{text-align:center;background:var(--cream-2);border-radius:14px;padding:13px 8px;border:1px solid #f1eae0}
+.ring .wrap{position:relative;width:88px;height:88px;margin:0 auto 8px}
+.ring .wrap canvas{width:88px!important;height:88px!important}
+.ring .pct{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.ring .nm{font-size:11.5px;font-weight:600}.ring .sb{font-size:10px;color:var(--muted);margin-top:2px}
+.rank{margin-top:10px}
+.rank .row{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px dashed #eee8e0;font-size:11.5px}
+.rank .row:last-child{border-bottom:0}
+.rank .rk{width:19px;height:19px;border-radius:6px;background:var(--cream);display:grid;place-items:center;font-size:10px;color:var(--sub);flex:none;font-weight:600}
+.rank .nm{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank .bar{width:56px;height:5px;border-radius:4px;background:#f0ece6;overflow:hidden;flex:none}
+.rank .bar i{display:block;height:100%;border-radius:4px}
+.rank .val{width:52px;text-align:right;font-weight:650;font-variant-numeric:tabular-nums;flex:none}
+/* two small cards */
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.tasks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.task{border-radius:13px;padding:14px;min-height:126px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.task .t1{font-size:10px;font-weight:700;letter-spacing:.6px;opacity:.75}
+.task .t2{font-size:14px;font-weight:700;line-height:1.35;margin-top:5px}
+.task .t3{font-size:10px;opacity:.8;margin-top:8px;border-top:1px solid rgba(0,0,0,.08);padding-top:7px}
+.task.b1{background:#e8eef9;color:#3f5b86}.task.b2{background:#eee9fa;color:#6d5a9d}.task.b3{background:#fde9e2;color:#a75f42}
+.notes{margin-top:11px}
+.notes .n{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed #eee8e0;align-items:flex-start}
+.notes .n:last-child{border-bottom:0}
+.notes .d{font-size:10px;color:var(--muted);width:42px;flex:none;padding-top:2px;font-variant-numeric:tabular-nums}
+.notes .tx{font-size:11.5px;line-height:1.6;color:#554e48}
+.notes .tx b{color:var(--ink)}
+.notes .pill{font-size:9.5px;border-radius:8px;padding:1px 6px;margin-right:5px;display:inline-block}
+.pf{padding:1px 6px;margin-right:5px}
+/* channels row */
+.chwrap{margin-bottom:16px}
+.ch{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:12px}
+.chi{border-radius:13px;padding:13px 11px;text-align:center;border:1px solid transparent}
+.chi .nm{font-size:11px;font-weight:650;white-space:nowrap}
+.chi .v{font-size:18px;font-weight:700;margin:7px 0 2px;font-variant-numeric:tabular-nums}
+.chi .u{font-size:9.5px;opacity:.72}
+.chi.c1{background:#eaf2fa;color:#3f6594}.chi.c2{background:#f0ecfb;color:#6f5fa1}
+.chi.c3{background:#fdf0e8;color:#b26d46}.chi.c4{background:#fbeeef;color:#a85f6d}
+.chi.c5{background:#eaf5ee;color:#417d5c}.chi.c6{background:#fdf6e7;color:#9b7c38}
+/* module frames */
+.framewrap{display:none}
+.framewrap.on{display:block}
+.framewrap iframe{width:100%;height:calc(100vh - 72px);min-height:640px;border:0;background:#fff;border-radius:17px;box-shadow:var(--shadow)}
+.framebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.framebar .a{background:var(--cream);border:1px solid #ebe3d8;border-radius:10px;padding:7px 12px;font-size:11px;color:var(--sub);text-decoration:none}
+.framebar .a:hover{color:var(--ink);border-color:var(--coral)}
+.framebar .hint{font-size:11px;color:var(--muted)}
+@media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr)}.grid,.grid2{grid-template-columns:1fr}.ch{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:720px){body{display:block}.side{width:100%;height:auto;position:relative;min-height:0;flex-direction:row;align-items:center;overflow-x:auto;padding:12px;gap:12px}.side .nav,.side-foot,.profile{display:none}.main{padding:16px}.kpis{grid-template-columns:1fr 1fr;gap:9px}.kpi .v{font-size:21px}.ch{grid-template-columns:repeat(2,1fr)}.pills{margin-left:0;order:3;width:100%;overflow-x:auto}.hero h1{font-size:23px}}
+body{display:block;height:auto;min-height:100vh}
+.main{padding:24px 30px 44px}
+</style>
+<script src="../assets/chart.umd.min.js"></script>
+</head><body>
+<main class="main">
+<section class="framewrap on" id="v-dash">
+    <div class="hero">
+      <div><h1>投资复盘<em>中心</em></h1><p>市场走势 · 决策记录 · 资金动向 · 大类周期 — 一页看清 2026</p></div>
+      <div class="tag"><i></i>全年最亮眼：费城半导体 +37.6% · 最艰难：恒生科技 −35.0%</div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi" style="--c:var(--coral); --cb:var(--coral-soft)">
+        <div class="toprow"><div class="lab"><span class="ico">↗</span>费城半导体 YTD</div></div>
+        <div class="v up">+37.6<small>%</small></div>
+        <div class="foot">年内高点 6-22 · 距高点 −36.8%</div>
+      </div>
+      <div class="kpi" style="--c:var(--green); --cb:var(--green-soft)">
+        <div class="toprow"><div class="lab"><span class="ico">↘</span>恒生科技 YTD</div></div>
+        <div class="v down">−35.0<small>%</small></div>
+        <div class="foot">1-14 见顶 · 11-25 年内低点</div>
+      </div>
+      <div class="kpi" style="--c:var(--purple); --cb:var(--purple-soft)">
+        <div class="toprow"><div class="lab"><span class="ico">◎</span>宽基净申赎 1–11月</div></div>
+        <div class="v">−6,458<small>亿</small></div>
+        <div class="foot">1月 −7,813亿 · 11月 +3,517亿</div>
+      </div>
+      <div class="kpi" style="--c:var(--blue); --cb:var(--blue-soft)">
+        <div class="toprow"><div class="lab"><span class="ico">✎</span>深度沟通记录</div></div>
+        <div class="v">29<small>次</small></div>
+        <div class="foot">恐惧 / 焦虑 5 次 · 自我觉察 6 次</div>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3><span class="dot"></span>全年走势总览：主要资产收益指数<small>2025 年末 = 100 · 点击标签筛选</small></h3>
+        <div class="desc">历史叙事：① 1月 AI 情绪顶 → ② 3-30 美股见底 → ③ Q2 AI 单边行情 → ④ 7月系统性回调、防御占优 → ⑤ 11-18 同创新低 → ⑥ 11-27 国常会稳市井喷。</div>
+        <div class="chartbar" id="seriesBar"></div>
+        <div class="chartbox"><canvas id="mainChart"></canvas></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:16px">
+        <div class="card">
+          <h3><span class="dot" style="background:var(--purple)"></span>沟通结构分布<small>2026-09-14 起</small></h3>
+          <div class="rings">
+            <div class="ring"><div class="wrap"><canvas id="ring1"></canvas><div class="pct" style="color:var(--coral)">46%</div></div><div class="nm">学习 / 决策</div><div class="sb">15 次 · 47%</div></div>
+            <div class="ring"><div class="wrap"><canvas id="ring2"></canvas><div class="pct" style="color:var(--rose)">16%</div></div><div class="nm">恐惧 / 焦虑</div><div class="sb">5 次 · 16%</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3><span class="dot" style="background:var(--blue)"></span>关键读数 · YTD 排序<small>11 项主要资产</small></h3>
+          <div class="rank" id="rankList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3><span class="dot"></span>年度关键节点<small>数字对应原日志图中的编号圆圈</small></h3>
+        <div class="tasks">
+          <div class="task b1"><div class="t1">01 · 情绪顶</div><div class="t2">恒生科技<br>1-14 见顶</div><div class="t3">年初 AI 行情情绪峰值</div></div>
+          <div class="task b2"><div class="t1">04 · 风格切换</div><div class="t2">红利低波<br>6-30 见底</div><div class="t3">此后防御占优、逆势新高</div></div>
+          <div class="task b3"><div class="t1">11 · 恐惧峰值</div><div class="t2">11-18<br>三资产同创新低</div><div class="t3">A股 / 恒科 / 黄金</div></div>
+        </div>
+        <div class="notes" id="notes"></div>
+      </div>
+      <div class="card">
+        <h3><span class="dot" style="background:var(--green)"></span>行为观察与复盘要点<small>精选自全年沟通记录</small></h3>
+        <div class="notes">
+          <div class="n"><div class="d">11-23</div><div class="tx"><span class="pill" style="background:var(--rose-soft); color:#a85f6d">恐惧</span>恐慌低点卖出，靠溢价信号赚了结构性的钱；反弹次日追回<b>多付 3.8%</b>。</div></div>
+          <div class="n"><div class="d">11-24</div><div class="tx"><span class="pill" style="background:var(--purple-soft); color:#6f5fa1">觉察</span>自省出完整因果链：<b>底部割肉源于高位从没卖过</b> → 高位分批止盈规则定稿。</div></div>
+          <div class="n"><div class="d">11-27</div><div class="tx"><span class="pill" style="background:var(--blue-soft); color:#3f6594">注意力</span>国常会井喷日 A股暴涨，组合 2/3 在海外，实际贡献仅约 <b>+1.3%</b>。</div></div>
+          <div class="n"><div class="d">11-18</div><div class="tx"><span class="pill" style="background:var(--coral-soft); color:#b5653c">规律</span>三次显著情绪波动均在下跌阶段，<b>情绪强度与买入赔率呈反向关系</b>（E59）。</div></div>
+          <div class="n"><div class="d">06-下旬</div><div class="tx"><span class="pill" style="background:var(--green-soft); color:#417d5c">对照</span>全年最拥挤的 AI 行情顶没有恐慌记录；无人关注的红利低波 6-30 见底后逆势上涨。</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card chwrap">
+      <h3><span class="dot" style="background:var(--coral)"></span>六大宽基家族 · 1月净申赎（亿元）<small>汇金高位减持的完整指纹 · 红＝净申购，绿＝净赎回</small></h3>
+      <div class="ch">
+        <div class="chi c1"><div class="nm">沪深300</div><div class="v down">−4,801</div><div class="u">1月净赎回</div></div>
+        <div class="chi c2"><div class="nm">上证50</div><div class="v down">−982</div><div class="u">1月净赎回</div></div>
+        <div class="chi c3"><div class="nm">中证A500</div><div class="v down">−194</div><div class="u">1月净赎回</div></div>
+        <div class="chi c4"><div class="nm">中证500</div><div class="v down">−566</div><div class="u">1月净赎回</div></div>
+        <div class="chi c5"><div class="nm">中证1000</div><div class="v down">−811</div><div class="u">1月净赎回</div></div>
+        <div class="chi c6"><div class="nm">科创50</div><div class="v down">−458</div><div class="u">1月净赎回</div></div>
+      </div>
+      <div class="desc" style="margin:12px 0 0">完整月度热力图、日度明细与口径说明见「国家队资金监测」模块。</div>
+    </div>
+  
+</main>
+<script>
+
+/* ── data ── */
+var DATES=["01-02","01-16","01-30","02-13","02-27","03-13","03-27","04-10","04-24","05-08","05-22","06-05","06-19","07-03","07-17","07-31","08-14","08-28","09-11","09-25","10-09","10-23","11-06","11-20","12-02"];
+var LINES=[
+ {n:"沪深300",c:"#A32D2D",v:[null,102.2,101.7,100.7,101.7,100.8,97.2,100.1,103,105.2,104.7,104,null,104.6,97.8,99.1,100.8,99.5,97.4,null,93.2,88.7,87.6,85.4,null]},
+ {n:"中证红利低波",c:"#0F6E56",v:[null,97.2,99.4,99.2,99.8,102.8,100.6,100.6,102.1,99.8,97.7,98,null,90.7,94.6,99,94.8,97.3,98.6,null,98.5,97.5,100.5,103.4,null]},
+ {n:"恒生科技",c:"#D81B60",v:[104,105.5,103.7,97.2,93.1,90.2,86.6,88.1,88.9,92.5,88.3,88.6,null,81.6,83.8,87.5,85.3,83.5,78.3,78.2,76.1,70.2,73.9,63.6,null]},
+ {n:"纳斯达克100",c:"#185FA5",v:[99.8,101.1,101.2,98,98.8,96.6,91.6,99.5,108.1,115.8,116.8,114.7,null,null,113.2,112,119,116.6,116.3,121.2,122.3,114.7,106.9,99.1,null]},
+ {n:"费城半导体(SOXX)",c:"#5C6BC0",v:[104.2,113.7,115,117.8,117,110,107.5,128.5,153.4,172.9,178.5,179.3,null,null,173.5,167.8,183,169.1,175.2,190.5,186.1,159.1,136.3,123.2,null]},
+ {n:"COMEX黄金",c:"#B8860B",v:[100.2,106.2,113.3,116.9,122.2,116,104.4,110.1,109.1,109,104.9,100.5,96.3,96.7,92.9,94.6,102.3,104,101.3,99.7,97.4,92.5,94.2,81.7,null]}
+];
+var STATS=[
+ {n:"费城半导体(SOXX)",y:37.6,c:"#5C6BC0"},{n:"广发全球精选A",y:9.9,c:"#00838F"},
+ {n:"标普500",y:7.3,c:"#42A5F5"},{n:"纳斯达克100",y:7.2,c:"#185FA5"},
+ {n:"科创50",y:4.0,c:"#6A1B9A"},{n:"中证红利低波",y:1.1,c:"#0F6E56"},
+ {n:"沪深300",y:-11.8,c:"#A32D2D"},{n:"中证A500",y:-13.1,c:"#8D6E63"},
+ {n:"COMEX黄金",y:-15.1,c:"#B8860B"},{n:"创业板指",y:-22.9,c:"#D85A30"},
+ {n:"恒生科技",y:-35.0,c:"#D81B60"}
+];
+var NOTES=[
+ ["01-14","恒生科技年内高点：年初 AI 行情情绪顶，此后地缘冲突 + 利率上行持续回落","#fdeef1","#a85f6d","情绪顶"],
+ ["01-28","黄金年内高点：随后美联储转鹰、实际利率上行，金价一路回落","#fdf6e7","#9b7c38","黄金"],
+ ["03-30","美股年内低点：美伊冲突 + 滞胀恐慌 + FOMC 放鹰；3-31 停战表态后反弹","#eaf1f9","#3f6594","美股底"],
+ ["06-22","费半年内高点：3月底起近3个月接近翻倍，存储链暴涨后获利兑现","#f0ecfb","#6f5fa1","AI 顶"],
+ ["10-06","纳指 / 标普年内高点：信用重定价调整起点，费半随后八连跌","#eaf5ee","#417d5c","信用"],
+ ["11-18","沪深300 / 恒科 / 黄金同创年内新低（恐惧峰值日）","#fdeee6","#b5653c","恐惧"]
+];
+/* ── render ── */
+var maxAbs=Math.max.apply(null,STATS.map(function(s){return Math.abs(s.y)}));
+document.getElementById('rankList').innerHTML=STATS.map(function(s,i){
+  var w=Math.round(Math.abs(s.y)/maxAbs*100), col=s.y>=0?'var(--up)':'var(--down)';
+  return '<div class="row"><span class="rk">'+(i+1)+'</span><span class="nm">'+s.n+'</span><span class="bar"><i style="width:'+w+'%;background:'+col+'"></i></span><span class="val" style="color:'+col+'">'+(s.y>0?'+':'')+s.y.toFixed(1)+'%</span></div>';
+}).join('');
+document.getElementById('notes').innerHTML=NOTES.map(function(n){
+  return '<div class="n"><div class="d">'+n[0]+'</div><div class="tx"><span class="pill" style="background:'+n[2]+';color:'+n[3]+'">'+n[4]+'</span>'+n[1]+'</div></div>';
+}).join('');
+/* rings */
+function ring(id,pct,color){
+  new Chart(document.getElementById(id),{type:'doughnut',data:{datasets:[{data:[pct,100-pct],backgroundColor:[color,'#f0ece5'],borderWidth:0}]},options:{cutout:'78%',plugins:{tooltip:{enabled:false}},responsive:true,maintainAspectRatio:false}});
+}
+ring('ring1',47,'#e98a5b');ring('ring2',16,'#e58c9b');
+/* main chart */
+var active=LINES.map(function(){return true});
+var bar=document.getElementById('seriesBar');
+LINES.forEach(function(l,i){
+  var b=document.createElement('button');b.className='on';b.innerHTML='<i style="background:'+l.c+'"></i>'+l.n;
+  b.onclick=function(){active[i]=!active[i];b.classList.toggle('on',active[i]);chart.data.datasets.forEach(function(d,k){d.hidden=!active[k]});chart.update()};
+  bar.appendChild(b);
+});
+var clr=document.createElement('button');clr.className='clr';clr.textContent='清空 / 全显';
+clr.onclick=function(){var all=active.every(function(x){return x});active=active.map(function(){return !all});bar.querySelectorAll('button:not(.clr)').forEach(function(b,k){b.classList.toggle('on',active[k])});chart.data.datasets.forEach(function(d,k){d.hidden=!active[k]});chart.update()};
+bar.appendChild(clr);
+var chart=new Chart(document.getElementById('mainChart'),{
+  type:'line',
+  data:{labels:DATES,datasets:LINES.map(function(l){
+    return {label:l.n,data:l.v,borderColor:l.c,backgroundColor:l.c+'14',borderWidth:2,tension:.32,spanGaps:true,pointRadius:0,pointHoverRadius:5,pointHoverBackgroundColor:l.c,fill:false};
+  })},
+  options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+    plugins:{legend:{display:false},tooltip:{backgroundColor:'#2f2b28',padding:11,titleFont:{size:11},bodyFont:{size:11},callbacks:{label:function(c){return c.dataset.label+'：'+c.parsed.y+'（'+(c.parsed.y-100>=0?'+':'')+(c.parsed.y-100).toFixed(1)+'%）'}}}},
+    scales:{y:{grid:{color:'#f0ece6'},ticks:{color:'#a79f97',font:{size:10},callback:function(v){return v}},suggestedMin:60,suggestedMax:195},
+      x:{grid:{display:false},ticks:{color:'#a79f97',font:{size:9.5},maxTicksLimit:13}}}
+  }
+});
+</script>
+</body></html>

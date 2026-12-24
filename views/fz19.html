@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方正证券 · 19 只 ETF 资金跟踪</title>
+<script src="../assets/chart.umd.min.js"></script>
+<style>
+:root{
+  --bg:#faf8f5; --surface:#fffdfa; --ink:#2f2b28; --muted:#7c7268;
+  --line:#e8e1d7; --line2:#f0ebe4; --up:#d94a4a; --down:#2e9e6b;
+  --accent:#8c5a2b; --gold:#e6c184; --warnbg:#fff6e8; --warnbd:#efd7ad;
+  --warnink:#7a5410; --head:#2f2b28;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font:14px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+#stage{width:1180px;margin:0 auto;padding:18px 20px 40px;zoom:1;transform-origin:top left}
+.hero{background:linear-gradient(135deg,#2f2b28 0%,#4b3e33 100%);color:#fff;border-radius:14px;
+  padding:20px 24px 16px;margin-bottom:14px;box-shadow:0 2px 8px rgba(47,43,40,.10)}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.hero h1{margin:0 0 3px;font-size:23px;font-weight:700;letter-spacing:.3px}
+.hero .sub{margin:0;color:#e4d9cc;font-size:13px}
+.back{display:inline-block;flex:none;text-decoration:none;color:#ffe3a8;border:1px solid rgba(230,193,132,.55);
+  border-radius:8px;padding:7px 13px;font-size:12.5px;background:rgba(255,255,255,.06);white-space:nowrap}
+.back:hover{background:rgba(230,193,132,.18)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:14px;padding-top:11px;
+  border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#ded3c6}
+.hero-meta b{color:#ffe3a8;font-weight:650}
+.notice{background:var(--warnbg);border:1px solid var(--warnbd);border-radius:10px;
+  padding:11px 15px;font-size:12.5px;color:var(--warnink);line-height:1.75;margin-bottom:14px}
+.notice b{color:#8a5600}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin-bottom:14px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 14px;
+  box-shadow:0 1px 2px rgba(47,43,40,.03)}
+.kpi .lab{font-size:12px;color:var(--muted)}
+.kpi .val{font-size:24px;font-weight:700;margin:4px 0 2px;font-variant-numeric:tabular-nums;letter-spacing:-.4px}
+.kpi .foot{font-size:11px;color:var(--muted)}
+.up{color:var(--up)} .down{color:var(--down)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(47,43,40,.03)}
+.card h2{margin:0 0 4px;font-size:15.5px;font-weight:700;display:flex;align-items:center;gap:8px}
+.card h2 .no{display:inline-flex;width:22px;height:22px;align-items:center;justify-content:center;
+  border-radius:6px;background:#f3e9dc;color:var(--accent);font-size:12px}
+.card .desc{color:var(--muted);font-size:12px;margin:0 0 10px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tab{border:1px solid var(--line);background:#f7f3ed;color:#5a534c;border-radius:7px;
+  padding:4px 12px;font-size:12px;cursor:pointer;transition:.15s}
+.tab:hover{border-color:var(--accent)}
+.tab.on{background:var(--head);border-color:var(--head);color:#fff}
+.chartbox{position:relative;width:100%;height:300px}
+.chartbox.tall{height:370px}
+.tblwrap{width:100%;overflow:hidden}
+table{border-collapse:collapse;width:max-content;min-width:100%;font-size:12px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line2);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,th.l,td.l{text-align:left}
+th{background:#f5f0e8;color:#5a534c;font-weight:650;cursor:pointer;user-select:none}
+th:hover{background:#ece3d6}
+tr:hover td{background:#faf6f0}
+.tag{display:inline-block;border-radius:4px;padding:0 6px;font-size:10px;margin-right:4px;line-height:1.6}
+.tag.ov{background:#e9f6ee;color:#237a4b}
+.tag.new{background:#fdf0e6;color:#b25d1c}
+.tag.sh{background:#e8f0fa;color:#2b5b8c}
+.tag.sz{background:#f1ecfa;color:#6a45a0}
+.mini{font-size:11.5px;color:var(--muted);margin:8px 0 0}
+ul.notes{margin:8px 0 0;padding-left:20px;color:#5a534c;font-size:12.5px}
+ul.notes li{margin:6px 0}
+.fz-tip{position:absolute;display:none;pointer-events:none;z-index:9;
+  background:rgba(47,43,40,.95);color:#fff;border-radius:7px;padding:8px 10px;
+  font-size:11.5px;line-height:1.55;box-shadow:0 4px 12px rgba(47,43,40,.22);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.fz-tip .t{font-weight:700;margin-bottom:3px;color:#ffe3a8}
+footer{text-align:center;color:var(--muted);font-size:11.5px;margin-top:16px}
+#loading{text-align:center;padding:40px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="loading">正在加载 19 只 ETF 数据…</div>
+  <div id="app" style="display:none">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1>方正证券 · 19 只 ETF 资金跟踪</h1>
+          <p class="sub">按汇金系持仓名单筛选的独立口径</p>
+        </div>
+        <a class="back" href="broad_family.html">← 返回宽基家族资金监测</a>
+      </div>
+      <div class="hero-meta">
+        <span>数据日 <b id="asof">—</b></span>
+        <span>样本 <b>19</b> 只（沪深跨市场）</span>
+        <span>与原沪市 82 只口径 <b>重合 9 只</b> · <b>本页新增 10 只</b></span>
+        <span>宽基家族页含本页 18 只宽基（不含 510230）</span>
+      </div>
+    </header>
+
+    <div class="notice">
+      <b>与「宽基家族资金监测」口径的关系：</b>本页收敛到按 2025 中报汇金系持仓规模推断的 19 只核心 ETF（跨沪深），用于与方正小方 APP「国家队ETF持仓跟踪」对账。<b>相对原 v1 沪市 6 大家族 82 只口径：重合 9 只、本页新增 10 只</b>（深市 7 只 ＋ 沪市其他指数 3 只：510180/510230/515800）。<b>相对本轮「宽基家族资金监测」全量口径</b>（沪深两市全宽基纯指数 ETF）：本页 19 只中的 <b>18 只宽基已包含在内</b>，仅 510230 金融ETF 属行业指数不在其中；宽基家族页另含两市其他宽基家族全部纯指数 ETF。两页口径不同、不混算。
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="card">
+      <h2><span class="no">1</span>与方正截图对账</h2>
+      <p class="desc">同为「逐日 Δ份额 × 当日单位净值」累加口径；窗口按数据日对齐（近5日 <span id="w5"></span>，近20日 <span id="w20"></span>）。三档金额窗口相对误差 <b>1.4%–5.3%</b>。</p>
+      <div class="tblwrap"><table id="recon"></table></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">2</span>2026 年逐月净申赎（亿元）</h2>
+      <p class="desc">红＝净申购，绿＝净赎回；由 19 只逐日净申赎按月汇总。</p>
+      <div class="chartbox"><canvas id="cMonthly"></canvas></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">3</span>日度净申赎与窗口累计</h2>
+      <p class="desc">柱＝当日净申赎（左轴，亿元）；线＝窗口内累计（右轴，亿元）。切换窗口时累计<b>一律从首日归零重算</b>，不设固定基准。</p>
+      <div class="tabs" id="dayTabs">
+        <button class="tab on" data-n="20">近20日</button>
+        <button class="tab" data-n="60">近60日</button>
+        <button class="tab" data-n="0">2026全量</button>
+      </div>
+      <div class="chartbox tall"><canvas id="cDaily"></canvas></div>
+      <p class="mini" id="dayNote"></p>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">4</span>近 20 日成分贡献（亿元）</h2>
+      <p class="desc">按近 20 日净申赎升序排列，显示本轮承接重心与个别赎回。</p>
+      <div class="chartbox tall"><canvas id="cItems"></canvas></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">5</span>19 只成分明细（点击表头排序）</h2>
+      <p class="desc">「重合／新增」相对原沪市 82 只口径（重合 9 只、新增 10 只）；宽基家族页（沪深全宽基纯指数）已含其中 18 只宽基，仅 510230 不在其中。</p>
+      <div class="tblwrap"><table id="items"></table></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="no">6</span>计算口径与局限</h2>
+      <ul class="notes" id="notes"></ul>
+    </div>
+    <footer>方正证券 19 只 ETF 资金跟踪 · 独立口径页面 · 数据截至 <span id="asofFoot"></span></footer>
+  </div>
+</div>
+<script>
+(function(){
+  'use strict';
+  var STAGE_W = 1180;
+  var RED = '#d94a4a', GREEN = '#2e9e6b', BLUE = '#2f5d8c';
+  var fmt = function(v,d){d=(d===undefined?1:d);return (v>0?'+':'')+Number(v).toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d});};
+  var afmt = function(v){return Number(v).toLocaleString('zh-CN',{maximumFractionDigits:0});};
+  var cls = function(v){return v>0?'up':(v<0?'down':'');};
+  var stage = document.getElementById('stage');
+  var fitRaf = 0;
+
+  function fitTable(t){
+    if(!t) return;
+    var p = t.parentElement;
+    t.style.zoom = '1';
+    var w = t.scrollWidth, avail = p.clientWidth;
+    if(w > avail && avail > 0) t.style.zoom = String(Math.max(.3, avail / w));
+    else t.style.zoom = '1';
+  }
+  // 以设计像素(clientWidth/clientHeight，不受 zoom 影响)显式重设画布，避免 Chart.js 读取缩放后的 rect 造成二次缩小
+  function resizeCharts(){
+    if(typeof Chart === 'undefined' || !Chart.instances) return;
+    Object.keys(Chart.instances).forEach(function(k){
+      try{
+        var ch = Chart.instances[k], box = ch.canvas.parentElement;
+        var w = box.clientWidth, h = box.clientHeight;
+        if(w > 0 && h > 0) ch.resize(w, h);
+      }catch(e){}
+    });
+  }
+  function setupChart(id, cfg){
+    var ch = new Chart(document.getElementById(id), cfg);
+    var box = ch.canvas.parentElement;
+    ch.resize(box.clientWidth, box.clientHeight);
+    return ch;
+  }
+  function fitStage(){
+    var avail = document.documentElement.clientWidth || window.innerWidth || STAGE_W;
+    var z = Math.min(1, avail / STAGE_W);
+    stage.style.zoom = String(+z.toFixed(4));
+    fitTable(document.getElementById('items'));
+    resizeCharts();
+  }
+  function scheduleFit(){
+    cancelAnimationFrame(fitRaf);
+    fitRaf = requestAnimationFrame(fitStage);
+  }
+  window.addEventListener('resize', scheduleFit);
+  window.addEventListener('load', scheduleFit);
+  if(window.ResizeObserver){
+    new ResizeObserver(scheduleFit).observe(document.documentElement);
+  }
+
+  // 日度折线图专用 tooltip：固定在左上/右下空白区，避免遮挡上升的累计折线
+  function externalTip(ctx){
+    var box = ctx.chart.canvas.parentElement;
+    var el = box.querySelector('.fz-tip');
+    if(!el){el=document.createElement('div');el.className='fz-tip';box.appendChild(el);}
+    var dp = ctx.tooltip.dataPoints;
+    if(!dp || !dp.length){el.style.display='none';return;}
+    var title = (ctx.tooltip.title && ctx.tooltip.title[0]) || '';
+    el.innerHTML = '<div class="t">'+title+'</div>' + dp.map(function(p){
+      return p.dataset.label + ' ' + fmt(p.parsed.y, p.dataset.label==='窗口累计'?1:2) + ' 亿元';
+    }).join('<br>');
+    el.style.display = 'block';
+    var ca = ctx.chart.chartArea;
+    var hx = dp[0].element.x;
+    var w = el.offsetWidth, h = el.offsetHeight;
+    var leftHalf = hx < ca.left + (ca.right - ca.left) * 0.45;
+    var left = leftHalf ? (ca.right - w - 8) : (ca.left + 8);
+    var top  = leftHalf ? (ca.bottom - h - 8) : (ca.top + 8);
+    el.style.left = Math.max(4, left) + 'px';
+    el.style.top  = Math.max(4, top) + 'px';
+  }
+
+  function render(D){
+    var K = D.kpi, R = D.reconcile, M = D.meta, N = D.notes;
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('app').style.display = 'block';
+    document.getElementById('asof').textContent = D.as_of + '（' + M.n_days + ' 个交易日）';
+    document.getElementById('asofFoot').textContent = D.as_of;
+    document.getElementById('w5').textContent = M.window5.join(' ~ ');
+    document.getElementById('w20').textContent = M.window20.join(' ~ ');
+
+    var kdefs = [
+      ['当日净申赎', K.d1, '亿元 · ' + fmt(K.d1_sh,2) + ' 亿份', 1],
+      ['近5日', K.d5, '亿元 · ' + fmt(K.d5_sh,2) + ' 亿份', 1],
+      ['近20日', K.d20, '亿元 · ' + fmt(K.d20_sh,2) + ' 亿份', 1],
+      ['12月累计', K.dec, '亿元 · 截至 ' + D.as_of, 1],
+      ['连续净流入', K.streak, '个交易日 · 方正口径 15 天', 0]
+    ];
+    document.getElementById('kpis').innerHTML = kdefs.map(function(a){
+      return '<div class="kpi"><div class="lab">'+a[0]+'</div><div class="val '+(a[3]?cls(a[1]):'')+'">'+
+        (a[3]?fmt(a[1],1):a[1])+'</div><div class="foot">'+a[2]+'</div></div>';
+    }).join('');
+
+    document.getElementById('recon').innerHTML =
+      '<thead><tr><th class="l" style="cursor:default">指标</th><th style="cursor:default">19只重算</th>'+
+      '<th style="cursor:default">方正截图</th><th style="cursor:default">偏差</th><th style="cursor:default">相对误差</th></tr></thead><tbody>'+
+      R.rows.map(function(r){
+        return '<tr><td class="l">'+r.label+'</td><td class="'+cls(r.computed)+'">'+fmt(r.computed,2)+'</td>'+
+          '<td>'+fmt(r.fangzheng,2)+'</td><td class="'+cls(r.diff)+'">'+fmt(r.diff,2)+'</td>'+
+          '<td>'+fmt(r.rel_pct,1)+'%</td></tr>';
+      }).join('')+'</tbody>';
+
+    document.getElementById('notes').innerHTML =
+      '<li><b>与宽基家族口径关系：</b>'+N.relation+'</li>' +
+      N.limitations.map(function(s){return '<li>'+s+'</li>';}).join('') +
+      '<li><b>公式与数据源：</b>'+N.formula+'；'+N.sources+'（官方 T+1 披露）。</li>';
+
+    // 明细表（19 行，点击表头排序）
+    var COLS = [
+      ['code','代码','l'],['name','名称','l'],['relation','与原沪市82只','l'],['exchange','交易所','l'],
+      ['family','跟踪指数','l'],['hj25','25H1汇金(亿)','n'],['size','最新规模(亿)','n'],
+      ['d1','当日(亿)','n'],['d5','近5日(亿)','n'],['d20','近20日(亿)','n'],
+      ['ytd','YTD(亿)','n'],['shchg20','20日份额(亿份)','n']
+    ];
+    var sk = 'd20', sd = -1;
+    function renderItems(){
+      var arr = D.codes.slice().sort(function(a,b){
+        var x=a[sk],y=b[sk];
+        return (typeof x==='number' ? (x-y) : String(x).localeCompare(String(y),'zh')) * sd;
+      });
+      var head = '<thead><tr>'+COLS.map(function(c){
+        return '<th class="'+(c[2]==='l'?'l':'')+'" data-k="'+c[0]+'">'+c[1]+(sk===c[0]?(sd<0?' ↓':' ↑'):'')+'</th>';
+      }).join('')+'</tr></thead>';
+      var body = '<tbody>'+arr.map(function(x){
+        return '<tr>'+COLS.map(function(c){
+          var k=c[0], v=x[k];
+          var txt = typeof v==='number'
+            ? (k==='hj25'||k==='size' ? Number(v).toLocaleString('zh-CN',{maximumFractionDigits:1}) : fmt(v,2))
+            : v;
+          var cc = (k==='d1'||k==='d5'||k==='d20'||k==='ytd'||k==='shchg20') ? cls(v) : '';
+          var cell = txt;
+          if(k==='relation') cell = '<span class="tag '+(x.overlap_with_broad82?'ov':'new')+'">'+v+'</span>';
+          else if(k==='exchange') cell = '<span class="tag '+(v==='SH'?'sh':'sz')+'">'+v+'</span>';
+          else if(k==='code') cell = '<b>'+v+'</b>';
+          return '<td class="'+(c[2]==='l'?'l':'')+' '+cc+'">'+cell+'</td>';
+        }).join('')+'</tr>';
+      }).join('')+'</tbody>';
+      var t = document.getElementById('items');
+      t.innerHTML = head + body;
+      t.querySelectorAll('th').forEach(function(th){
+        th.onclick = function(){
+          var k = th.dataset.k;
+          if(sk===k) sd = -sd; else {sk=k; sd=-1;}
+          renderItems();
+        };
+      });
+      fitTable(t);
+    }
+    renderItems();
+
+    if(typeof Chart === 'undefined'){
+      document.getElementById('dayNote').textContent = '图表库 ../assets/chart.umd.min.js 尚未接入，表格与数据已正常加载。';
+      scheduleFit();
+      return;
+    }
+
+    Chart.defaults.font.family = '-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif';
+    Chart.defaults.color = '#7c7268';
+    var baseOpt = function(extra){
+      return Object.assign({
+        responsive:false, maintainAspectRatio:false, animation:{duration:300},
+        interaction:{mode:'index', intersect:false},
+        plugins:{legend:{display:false},tooltip:{
+          backgroundColor:'rgba(47,43,40,.94)',padding:9,cornerRadius:6,displayColors:false,
+          titleFont:{size:12},bodyFont:{size:12}
+        }}
+      }, extra || {});
+    };
+
+    // 月度柱状
+    var mk = Object.keys(D.monthly), mv = mk.map(function(m){return D.monthly[m].total;});
+    setupChart('cMonthly', {type:'bar',
+      data:{labels:mk.map(function(m){return m.slice(5)+'月';}),
+        datasets:[{data:mv,backgroundColor:mv.map(function(v){return v>=0?RED:GREEN;}),
+          borderRadius:3,barPercentage:.72}]},
+      options:baseOpt({scales:{
+        x:{grid:{display:false},ticks:{autoSkip:false,maxRotation:0,font:{size:11}}},
+        y:{grid:{color:'#f0ebe4'},ticks:{callback:afmt,font:{size:11}},title:{display:true,text:'亿元',font:{size:11}}}
+      },plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return '净申赎 '+fmt(c.parsed.y,1)+' 亿元';}}}}})
+    });
+
+    // 日度柱 + 窗口累计折线（每次切换从 0 重算累计）
+    var dailyChart = null;
+    function renderDaily(n){
+      var all = D.daily;
+      var rows = n>0 ? all.slice(-n) : all;
+      var vals = rows.map(function(r){return r.total;});
+      var acc = 0;
+      var cum = vals.map(function(v){acc += v; return +acc.toFixed(2);});
+      if(dailyChart) dailyChart.destroy();
+      dailyChart = setupChart('cDaily', {data:{
+        labels:rows.map(function(r){return r.date.slice(5).replace('-','/');}),
+        datasets:[
+          {type:'bar',label:'当日净申赎',data:vals,yAxisID:'y',
+           backgroundColor:vals.map(function(v){return v>=0?RED:GREEN;}),
+           borderRadius:2,barPercentage:.78,order:2},
+          {type:'line',label:'窗口累计',data:cum,yAxisID:'y1',
+           borderColor:BLUE,borderWidth:2,pointRadius:0,tension:.15,order:1}
+        ]},
+        options:baseOpt({scales:{
+          x:{grid:{display:false},ticks:{autoSkip:true,maxTicksLimit:14,maxRotation:45,font:{size:10}}},
+          y:{position:'left',grid:{color:'#f0ebe4'},ticks:{callback:afmt,font:{size:11}},
+             title:{display:true,text:'当日（亿元）',font:{size:11}}},
+          y1:{position:'right',grid:{display:false},ticks:{callback:afmt,font:{size:11}},grace:'12%',
+             title:{display:true,text:'累计（亿元）',font:{size:11}}}
+        },plugins:{
+          legend:{display:true,position:'top',labels:{boxWidth:10,font:{size:11}}},
+          tooltip:{enabled:false,external:externalTip}
+        }})
+      });
+      document.getElementById('dayNote').textContent =
+        '当前窗口 '+rows[0].date+' ~ '+rows[rows.length-1].date+'（'+rows.length+' 个交易日），'+
+        '累计起点归零、按本窗口重算，窗口合计 '+fmt(cum[cum.length-1],1)+' 亿元。';
+      scheduleFit();
+    }
+    document.querySelectorAll('#dayTabs .tab').forEach(function(b){
+      b.onclick = function(){
+        document.querySelectorAll('#dayTabs .tab').forEach(function(x){x.classList.remove('on');});
+        b.classList.add('on');
+        renderDaily(+b.dataset.n);
+      };
+    });
+    renderDaily(20);
+
+    // 近20日成分贡献横向图
+    var it = D.codes.slice().sort(function(a,b){return a.d20-b.d20;});
+    var shortName = function(s){
+      return s.replace(/ETF|华泰柏瑞|易方达|华夏|嘉实|南方|广发|富国|汇添富|国泰|华安/g,'');
+    };
+    setupChart('cItems', {type:'bar',
+      data:{labels:it.map(function(x){return x.code+' '+shortName(x.name);}),
+        datasets:[{data:it.map(function(x){return x.d20;}),
+          backgroundColor:it.map(function(x){return x.d20>=0?RED:GREEN;}),
+          borderRadius:3,barPercentage:.8}]},
+      options:baseOpt({indexAxis:'y',scales:{
+        x:{grid:{color:'#f0ebe4'},ticks:{callback:afmt,font:{size:11}},
+           title:{display:true,text:'近20日净申赎（亿元）',font:{size:11}}},
+        y:{grid:{display:false},ticks:{font:{size:10.5}}}
+      },plugins:{legend:{display:false},tooltip:{callbacks:{
+        title:function(c){var x=it[c[0].dataIndex];return x.code+' '+x.name;},
+        label:function(c){var x=it[c[0].dataIndex];
+          return '近20日 '+fmt(c.parsed.x,2)+' 亿元 / '+fmt(x.shchg20,2)+' 亿份';}}}}})
+    });
+    scheduleFit();
+  }
+
+  fetch('../data/fz19.json').then(function(r){
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    return r.json();
+  }).then(render).catch(function(e){
+    document.getElementById('loading').textContent = '数据加载失败：' + e.message;
+  });
+})();
+</script>
+</body>
+</html>
