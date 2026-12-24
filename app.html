@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>投资复盘中心 · 工作台</title>
 <script>
-(function(){try{if(sessionStorage.getItem('inv_auth')!=='ok'){location.replace('index.html');}}catch(e){}})();
+(function(){var ok=false;try{ok=sessionStorage.getItem('inv_auth')==='ok';}catch(e){}try{if(window.name==='inv_auth_ok')ok=true;}catch(e){}if(!ok){location.replace('index.html');}})();
 </script>
 <style>
 :root{
@@ -96,6 +96,7 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
   var frames = {}, current = null;
   document.getElementById('logout').onclick = function(){
     try{ sessionStorage.removeItem('inv_auth'); }catch(e){}
+    try{ window.name = ''; }catch(e){}
     location.replace('index.html');
   };
   function show(key){
@@ -128,14 +129,14 @@ body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;backgr
     document.getElementById('asOf').textContent = d;
     document.getElementById('sideAsOf').textContent = d;
   }
-  fetch('data/manifest.json', {cache:'no-store'}).then(function(r){
-    if(!r.ok) throw new Error('no manifest');
+  fetch('data/public_data.json', {cache:'no-store'}).then(function(r){
+    if(!r.ok) throw new Error('no data');
     return r.json();
-  }).then(function(m){ setAsOf(m.as_of || m.date); }).catch(function(){
-    return fetch('data/public_data.json', {cache:'no-store'}).then(function(r){
-      if(!r.ok) throw new Error('no data');
+  }).then(function(d){ setAsOf(d.as_of); }).catch(function(){
+    return fetch('data/manifest.json', {cache:'no-store'}).then(function(r){
+      if(!r.ok) throw new Error('no manifest');
       return r.json();
-    }).then(function(d){ setAsOf(d.as_of); }).catch(function(){});
+    }).then(function(m){ setAsOf(m.as_of || m.date); }).catch(function(){});
   });
 })();
 </script>

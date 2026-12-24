@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <script src="../assets/chart.umd.min.js" defer></script>
-<script>(function(){try{if(window.self===window.top&&sessionStorage.getItem('inv_auth')!=='ok'){location.replace('../index.html');}}catch(e){}})();</script>
+<script>(function(){var ok=false;try{ok=sessionStorage.getItem('inv_auth')==='ok';}catch(e){}try{if(window.name==='inv_auth_ok')ok=true;}catch(e){}if(window.self===window.top&&!ok){location.replace('../index.html');}})();</script>
 
 
 <meta charset="UTF-8">

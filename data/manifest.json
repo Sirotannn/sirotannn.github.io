@@ -1,0 +1,22 @@
+{
+ "as_of": "2026-12-23",
+ "market_as_of": "2026-12-24",
+ "broad_family_as_of": "2026-12-23",
+ "data_commit": "09e7d4deb7a65965c24f8522b013344887d41520",
+ "generated": "2026-12-24 16:43:49",
+ "files": [
+  "index.html",
+  "app.html",
+  "data/broad_family.json",
+  "data/public_ohlc.json",
+  "data/public_data.json",
+  "data/fz19.json",
+  "views/fz19.html",
+  "views/rank.html",
+  "views/journal.html",
+  "views/dashboard.html",
+  "views/broad_family.html",
+  "assets/lightweight-charts.js",
+  "assets/chart.umd.min.js"
+ ]
+}

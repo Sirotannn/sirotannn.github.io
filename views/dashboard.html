@@ -2,7 +2,7 @@
 <html lang="zh-CN"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>投资复盘中心 · 总览 Dashboard</title>
-<script>(function(){try{if(window.self===window.top&&sessionStorage.getItem('inv_auth')!=='ok'){location.replace('../index.html');}}catch(e){}})();</script>
+<script>(function(){var ok=false;try{ok=sessionStorage.getItem('inv_auth')==='ok';}catch(e){}try{if(window.name==='inv_auth_ok')ok=true;}catch(e){}if(window.self===window.top&&!ok){location.replace('../index.html');}})();</script>
 <style>
 :root{
   --ink:#2f2b28;--sub:#7d766f;--muted:#a79f97;
@@ -212,7 +212,7 @@ body{display:block;height:auto;min-height:100vh}
         <div class="chi c5"><div class="nm">中证1000</div><div class="v down">−811</div><div class="u">1月净赎回</div></div>
         <div class="chi c6"><div class="nm">科创50</div><div class="v down">−458</div><div class="u">1月净赎回</div></div>
       </div>
-      <div class="desc" style="margin:12px 0 0">完整月度热力图、日度明细与口径说明见「国家队资金监测」模块。</div>
+      <div class="desc" style="margin:12px 0 0">完整月度热力图、日度明细与口径说明见「宽基家族资金监测」模块。</div>
     </div>
   
 </main>
