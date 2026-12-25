@@ -1,13 +1,14 @@
 {
- "as_of": "2026-12-23",
+ "as_of": "2026-12-24",
  "market_as_of": "2026-12-24",
- "broad_family_as_of": "2026-12-23",
+ "broad_family_as_of": "2026-12-24",
  "data_commit": "09e7d4deb7a65965c24f8522b013344887d41520",
- "generated": "2026-12-24 16:43:49",
+ "generated": "2026-12-25 09:00:58",
  "files": [
   "index.html",
   "app.html",
   "data/broad_family.json",
+  "data/manifest.json",
   "data/public_ohlc.json",
   "data/public_data.json",
   "data/fz19.json",
