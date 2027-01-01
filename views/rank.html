@@ -63,6 +63,77 @@ details{margin-top:22px;background:var(--card);border:1px solid var(--line);bord
 summary{cursor:pointer;font-size:13px;color:var(--sub)}
 details img{width:100%;margin-top:12px;border-radius:6px}
 footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--sub);line-height:1.9}
+<!-- NDX_TAB_CSS_START -->
+<style>
+/* ===== 纳指100热力图标签（配色取自大类资产排序页：暖红涨 / 柔和绿跌） ===== */
+#box_rank_ndx{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+#box_rank_ndx .ndx-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+#box_rank_ndx .ndx-title{font-size:19px;font-weight:800;color:var(--ink);letter-spacing:.2px}
+#box_rank_ndx .ndx-sub{font-size:12.5px;color:var(--sub);margin-top:4px}
+#box_rank_ndx .ndx-chips{display:flex;gap:7px;flex-wrap:wrap}
+#box_rank_ndx .ndx-chip{font-size:11.5px;color:#5a524b;background:#faf8f5;border:1px solid var(--line);border-radius:99px;padding:4px 10px;white-space:nowrap}
+#box_rank_ndx .ndx-chip b{color:var(--ink)}
+#box_rank_ndx .ndx-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+#box_rank_ndx .ndx-kpi{border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:#faf8f5}
+#box_rank_ndx .ndx-kpi .k{font-size:11.5px;color:var(--sub);margin-bottom:2px}
+#box_rank_ndx .ndx-kpi .v{font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
+#box_rank_ndx .ndx-kpi .d{font-size:11px;color:var(--sub);margin-top:2px;line-height:1.45}
+#box_rank_ndx .up{color:#c25b5b} #box_rank_ndx .down{color:#3f9e72}
+#box_rank_ndx .ndx-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:2px 0 10px}
+#box_rank_ndx .ndx-seg{display:inline-flex;background:#faf8f5;border:1px solid var(--line);border-radius:9px;padding:2px}
+#box_rank_ndx .ndx-seg button{border:0;background:transparent;font:inherit;font-size:12px;color:var(--sub);padding:4px 11px;border-radius:7px;cursor:pointer;font-weight:600}
+#box_rank_ndx .ndx-seg button.on{background:var(--ink);color:#fff}
+#box_rank_ndx .ndx-chk{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:#5a524b;cursor:pointer;user-select:none}
+#box_rank_ndx .ndx-chk input{width:13px;height:13px;accent-color:#c25b5b}
+#box_rank_ndx .ndx-hint{margin-left:auto;font-size:11.5px;color:#8a8a8a}
+#box_rank_ndx .ndx-legend{display:flex;align-items:center;gap:9px;margin:0 0 10px;font-size:11.5px;color:var(--sub);flex-wrap:wrap}
+#box_rank_ndx .ndx-grad{height:8px;width:220px;border-radius:99px;border:1px solid rgba(0,0,0,.06)}
+#box_rank_ndx .ndx-stagewrap{display:flex;justify-content:center}
+#box_rank_ndx .ndx-stage{width:1180px;flex:none;transform-origin:top left}
+#box_rank_ndx .ndx-grid{--cols:74px repeat(12,1fr) 1.04fr;border-top:1px solid var(--line);padding-top:6px}
+#box_rank_ndx .ndx-row{display:grid;grid-template-columns:var(--cols);gap:5px;align-items:center;padding:2.5px 0}
+#box_rank_ndx .ndx-row.head{padding:2px 0 6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+#box_rank_ndx .ndx-row.head .hd{font-size:11.5px;color:var(--sub);text-align:center;font-weight:600}
+#box_rank_ndx .ndx-row.head .hd.yr{text-align:left;padding-left:10px}
+#box_rank_ndx .ndx-row.winrow{padding:3px 0 6px;border-bottom:1px solid var(--line);margin-bottom:4px}
+#box_rank_ndx .ndx-row.winrow .lbl{font-size:12px;font-weight:700;color:var(--ink);padding-left:10px;white-space:nowrap}
+#box_rank_ndx .ndx-row.winrow .p{font-size:12.5px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+#box_rank_ndx .ndx-row.year{cursor:pointer;border-radius:7px}
+#box_rank_ndx .ndx-row.year:hover{background:#f7f1e9}
+#box_rank_ndx .ndx-row.year.selected{background:#fdeee6;box-shadow:inset 3px 0 0 #e98a5b}
+#box_rank_ndx .ndx-row.hidden{display:none}
+#box_rank_ndx .yr{font-size:12.5px;font-weight:700;padding-left:10px;font-variant-numeric:tabular-nums;color:var(--ink)}
+#box_rank_ndx .ndx-cell{font:inherit;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;
+  border:0;border-radius:4px;padding:4px 1px;min-height:22px;text-align:center;cursor:pointer;transition:transform .1s,box-shadow .1s}
+#box_rank_ndx .ndx-cell.ann{box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+#box_rank_ndx .ndx-cell.hot{transform:translateY(-1px) scale(1.06);box-shadow:0 0 0 2px var(--ink),0 4px 10px rgba(47,43,40,.18);z-index:2;position:relative}
+#box_rank_ndx .ndx-cell.colhl{box-shadow:inset 0 0 0 1.5px rgba(47,43,40,.28)}
+#box_rank_ndx .ndx-detail{margin-top:14px;border:1px solid var(--line);border-radius:10px;background:#faf8f5;
+  display:grid;grid-template-columns:1fr 1.35fr;gap:18px;padding:14px 18px;align-items:center}
+#box_rank_ndx .dyear{font-size:12px;color:var(--sub);margin-bottom:2px}
+#box_rank_ndx .dval{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+#box_rank_ndx .dmeta{font-size:12px;color:#5a524b;margin-top:8px;line-height:1.8}
+#box_rank_ndx .dmeta b{color:var(--ink)}
+#box_rank_ndx .dright{position:relative;height:190px;border-left:1px solid var(--line);padding-left:14px}
+#box_rank_ndx .cap{position:absolute;right:4px;top:0;font-size:11px;color:var(--sub)}
+#box_rank_ndx .bars{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;position:relative;height:160px;margin-top:18px}
+#box_rank_ndx .bars:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed #d8d2c8}
+#box_rank_ndx .slot{position:relative;height:100%}
+#box_rank_ndx .b{position:absolute;left:14%;right:14%;border-radius:2px 2px 0 0}
+#box_rank_ndx .b.pos{background:linear-gradient(180deg,#c25b5b,#e98a5b);bottom:50%}
+#box_rank_ndx .b.neg{background:linear-gradient(0deg,#3f9e72,#9bcbb2);top:50%;border-radius:0 0 2px 2px}
+#box_rank_ndx .bv{position:absolute;left:50%;transform:translateX(-50%);font-size:9.5px;font-weight:700;
+  font-variant-numeric:tabular-nums;white-space:nowrap;color:#5a524b}
+#box_rank_ndx .bl{position:absolute;left:0;right:0;bottom:-2px;text-align:center;font-size:10px;color:var(--sub)}
+#ndx_tip{position:fixed;z-index:9999;pointer-events:none;background:#2f2b28;color:#fff;border-radius:9px;
+  padding:8px 11px;font-size:12px;line-height:1.55;box-shadow:0 10px 24px rgba(47,43,40,.25);
+  opacity:0;transform:translateY(3px);transition:opacity .1s ease;max-width:260px}
+#ndx_tip.show{opacity:1;transform:translateY(0)}
+#ndx_tip .t1{font-weight:700} #ndx_tip .t2{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;margin:1px 0}
+#ndx_tip .t3{color:#d8d2c8;font-size:11px}
+#box_rank_ndx .ndx-foot{margin-top:12px;font-size:11.5px;color:var(--sub);line-height:1.8}
+</style>
+<!-- NDX_TAB_CSS_END -->
 </style>
 <script>
 (function(){
@@ -290,7 +361,7 @@ window.addEventListener('resize', function(){ setTimeout(fitTables, 30); });
 <div class="legend"><div class="chip" data-asset="NASDAQ"><i style="background:#7b9cc8"></i><b>NASDAQ</b><span>11.9% / -0.7%</span><em title="21个年度中排名第一的次数">×4</em></div><div class="chip" data-asset="A股中证500"><i style="background:#e58c9b"></i><b>A股中证500</b><span>10.2% / -12.7%</span><em title="21个年度中排名第一的次数">×4</em></div><div class="chip" data-asset="标普500"><i style="background:#a8c4e0"></i><b>标普500</b><span>9.5% / +2.2%</span></div><div class="chip" data-asset="黄金"><i style="background:#e98a5b"></i><b>黄金</b><span>9.4% / -20.7%</span><em title="21个年度中排名第一的次数">×2</em></div><div class="chip" data-asset="发达股市"><i style="background:#84b4c6"></i><b>发达股市</b><span>8.2% / +2.0%</span></div><div class="chip" data-asset="A股沪深300"><i style="background:#c25b5b"></i><b>A股沪深300</b><span>7.9% / -12.3%</span><em title="21个年度中排名第一的次数">×1</em></div><div class="chip" data-asset="新兴股市"><i style="background:#f9dfa8"></i><b>新兴股市</b><span>7.0% / -0.5%</span></div><div class="chip" data-asset="可转债"><i style="background:#c9c3bc"></i><b>可转债</b><span>6.4% / -15.3%</span><em title="21个年度中排名第一的次数">×1</em></div><div class="chip" data-asset="商品综合"><i style="background:#dbe3ee"></i><b>商品综合</b><span>5.1% / -1.7%</span></div><div class="chip" data-asset="高收益债"><i style="background:#ecdfc9"></i><b>高收益债</b><span>5.1% / -0.5%</span><em title="21个年度中排名第一的次数">×1</em></div><div class="chip" data-asset="利率债"><i style="background:#f2efea"></i><b>利率债</b><span>4.2% / +3.9%</span><em title="21个年度中排名第一的次数">×1</em></div><div class="chip" data-asset="港股"><i style="background:#d6a45e"></i><b>港股</b><span>4.0% / -13.6%</span><em title="21个年度中排名第一的次数">×2</em></div><div class="chip" data-asset="现金"><i style="background:#e3ded7"></i><b>现金</b><span>3.2% / +0.9%</span></div><div class="chip" data-asset="原油"><i style="background:#55708a"></i><b>原油</b><span>2.8% / +44.9%</span><em title="21个年度中排名第一的次数">×5</em></div><div class="chip" data-asset="全球债券"><i style="background:#d4cfc8"></i><b>全球债券</b><span>0.8% / -7.2%</span></div><div class="chip" data-asset="USDCNY"><i style="background:#e2b595"></i><b>USDCNY</b><span>-0.9% / -4.7%</span></div></div>
 
 <h2 class="sec">排序总表：每一列是一个年度，从 Rank 1（当年最佳）排到 Rank 16（最差）</h2>
-<div class="tabs" id="tabs_rank"><button class="on" id="tab_rank_y">年（2006–2026）</button><button id="tab_rank_m">月（2026 年逐月）</button><span class="tnote" id="m_note"></span><span class="tabs-right" id="rank_year_ctrl"><span class="yr-scope" id="rank_year_scope">2006 – 2026 全景</span><label class="yr-sel" id="rank_year_picker" style="display:none">年份<select id="rank_year_select"><option value="2019">2019</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option><option selected value="2026">2026</option></select></label></span></div>
+<div class="tabs" id="tabs_rank"><button class="on" id="tab_rank_y">年（2006–2026）</button><button id="tab_rank_m">月（2026 年逐月）</button><!-- NDX_TAB_BTN_START --><button id="tab_rank_ndx">纳指100热力图（1986–2026）</button><!-- NDX_TAB_BTN_END --><span class="tnote" id="m_note"></span><span class="tabs-right" id="rank_year_ctrl"><span class="yr-scope" id="rank_year_scope">2006 – 2026 全景</span><label class="yr-sel" id="rank_year_picker" style="display:none">年份<select id="rank_year_select"><option value="2019">2019</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option><option selected value="2026">2026</option></select></label></span></div>
 <div class="tblbox" id="box_rank_y">
 <table>
 <colgroup><col style="width:38px"><col style="width:60px"><col style="width:60px"><col style="width:60px"><col style="width:60px"><col style="width:60px"><col style="width:60px"><col style="width:60px"><col style="width:60px"><col style="width:60px"><col style="width:60px"><col style="width:60px"><col style="width:60px"><col style="width:60px"><col style="width:60px"><col style="width:60px"><col style="width:60px"><col style="width:60px"><col style="width:60px"><col style="width:60px"><col style="width:60px"><col style="width:60px"><col style="width:66px"><col style="width:66px"></colgroup>
@@ -320,6 +391,9 @@ window.addEventListener('resize', function(){ setTimeout(fitTables, 30); });
 </table>
 </div>
 <div class="tblbox" id="box_rank_m" style="display:none"></div>
+<!-- NDX_TAB_BOX_START -->
+<div class="tblbox" id="box_rank_ndx" style="display:none"></div>
+<!-- NDX_TAB_BOX_END -->
 
 <h2 class="sec">从这张表能读出什么</h2>
 <div class="stats">
@@ -343,5 +417,227 @@ window.addEventListener('resize', function(){ setTimeout(fitTables, 30); });
 <footer>注：以人民币计价，全收益回报率。2006–2025 及 Ann./Vol. 源自中金原表（截至 2026-09-30）；2026YTD 更新至 2026-12-31（每月 10 日更新，代理口径见页首说明）。资料来源：Bloomberg、Wind、中金公司研究部、腾讯/新浪公开行情接口。<br>
 本页为个人学习用的矢量重制，版权归中金公司所有，<b>不构成任何投资建议</b>。小可整理 · 2026-10-28，YTD 更新 · 2026-12-31。</footer>
 </div>
+<!-- NDX_TAB_JS_START -->
+<script>
+document.addEventListener('click', function(e){
+  if(e.target && e.target.closest && e.target.closest('#tab_rank_ndx')){ showNdxTab(); }
+});
+function showNdxTab(){
+  var ty=document.getElementById('tab_rank_y'), tm=document.getElementById('tab_rank_m'), tn=document.getElementById('tab_rank_ndx');
+  var by=document.getElementById('box_rank_y'), bm=document.getElementById('box_rank_m'), bn=document.getElementById('box_rank_ndx');
+  if(!tn||!bn||!ty||!tm||!by||!bm){ _pendingTab='ndx'; return; }
+  tn.classList.add('on'); ty.classList.remove('on'); tm.classList.remove('on');
+  bn.style.display=''; by.style.display='none'; bm.style.display='none';
+  var ctrl=document.getElementById('rank_year_ctrl'); if(ctrl) ctrl.style.display='none';
+  var note=document.getElementById('m_note'); if(note) note.textContent='NDX 美元价格回报 · 涨红跌绿与本页配色一致';
+  setTimeout(function(){ if(window.__ndxHeatmapFit) window.__ndxHeatmapFit(); try{bn.scrollIntoView({block:'start'});}catch(e){} }, 60);
+}
+(function(){
+  var _y=showYearTab, _m=showMonthTab;
+  showYearTab=function(){
+    var tn=document.getElementById('tab_rank_ndx'), bn=document.getElementById('box_rank_ndx');
+    if(tn) tn.classList.remove('on'); if(bn) bn.style.display='none';
+    var note=document.getElementById('m_note'); if(note) updateMonthNote();
+    return _y();
+  };
+  showMonthTab=function(){
+    var tn=document.getElementById('tab_rank_ndx'), bn=document.getElementById('box_rank_ndx');
+    if(tn) tn.classList.remove('on'); if(bn) bn.style.display='none';
+    return _m();
+  };
+  var _init=_initRank;
+  _initRank=function(){
+    var r=_init();
+    if(_pendingTab==='ndx'){ _pendingTab=null; showNdxTab(); }
+    return r;
+  };
+})();
+</script><!-- NDX_TAB_JS_END -->
+<!-- NDX_TAB_HEATMAP_START -->
+<script>
+(function(){
+  var DATA = {"unit":"%","index":"NASDAQ-100 (NDX) price return","period":"1986-2026","updated":"2026-12-31 close","rows":[{"year":1986,"m":[0.5,5.6,6.0,4.1,5.3,-0.3,-11.0,4.8,-9.4,5.1,2.4,-4.4],"annual":6.9},{"year":1987,"m":[17.9,9.6,1.8,-0.7,2.1,0.3,3.8,6.7,-1.9,-27.0,-8.6,14.0],"annual":10.5},{"year":1988,"m":[1.8,8.5,0.4,1.5,-1.5,9.0,-4.2,-5.6,4.9,-2.6,-3.2,4.9],"annual":13.6},{"year":1989,"m":[5.1,-1.4,1.1,7.8,7.0,-4.6,4.7,3.6,2.0,-1.7,0.8,-0.3],"annual":26.2},{"year":1990,"m":[-9.8,3.0,2.5,-3.4,14.7,1.0,-6.3,-13.3,-8.6,-2.5,11.6,4.1],"annual":-10.4},{"year":1991,"m":[15.9,7.6,5.9,-0.5,5.8,-8.9,7.1,5.6,0.1,1.7,-2.6,16.2],"annual":65.0},{"year":1992,"m":[2.3,2.2,-6.6,-4.7,2.4,-4.5,3.2,-3.7,4.7,5.1,6.6,2.6],"annual":8.9},{"year":1993,"m":[2.9,-5.2,2.4,-5.4,8.3,-0.5,-3.6,5.6,2.7,2.2,-1.1,3.0],"annual":10.6},{"year":1994,"m":[3.9,-0.4,-7.1,-2.5,1.5,-4.9,2.7,7.5,-1.0,4.9,-2.0,-0.1],"annual":1.5},{"year":1995,"m":[0.3,6.7,3.4,5.0,4.0,10.2,5.7,1.4,1.4,2.3,-0.9,-2.9],"annual":42.5},{"year":1996,"m":[2.7,5.2,-2.1,9.4,3.9,-2.2,-6.1,4.3,11.2,2.0,10.9,-1.5],"annual":42.5},{"year":1997,"m":[12.2,-7.7,-6.3,9.8,9.6,-0.2,15.6,-3.0,2.1,-7.1,3.0,-5.7],"annual":20.6},{"year":1998,"m":[8.1,11.5,2.2,2.3,-4.5,12.2,3.0,-17.2,18.0,4.1,11.2,17.8],"annual":85.3},{"year":1999,"m":[15.9,-9.5,9.4,1.4,-2.2,9.9,-1.1,5.5,0.5,9.5,12.5,25.0],"annual":101.9},{"year":2000,"m":[-3.7,19.5,3.1,-14.2,-11.9,13.2,-4.1,13.0,-12.4,-8.1,-23.6,-6.6],"annual":-36.8},{"year":2001,"m":[10.7,-26.4,-17.6,17.9,-3.0,1.7,-8.0,-12.7,-20.5,16.8,17.0,-1.2],"annual":-32.6},{"year":2002,"m":[-1.7,-12.3,6.9,-12.1,-5.4,-13.0,-8.5,-2.1,-11.7,18.9,12.8,-11.8],"annual":-37.6},{"year":2003,"m":[-0.1,2.7,0.9,8.6,8.3,0.3,6.3,5.0,-2.8,8.6,0.5,3.1],"annual":49.1},{"year":2004,"m":[1.7,-1.5,-2.2,-2.6,4.6,3.4,-7.7,-2.3,3.2,5.2,5.7,3.2],"annual":10.4},{"year":2005,"m":[-6.3,-0.6,-1.9,-4.2,8.6,-3.2,7.5,-1.5,1.3,-1.4,5.9,-1.6],"annual":1.5},{"year":2006,"m":[4.0,-2.4,2.0,-0.2,-7.1,-0.3,-4.2,4.7,4.7,4.7,3.4,-1.9],"annual":6.8},{"year":2007,"m":[2.0,-1.7,0.6,5.4,3.2,0.3,-0.1,2.9,5.1,7.1,-6.7,-0.2],"annual":18.7},{"year":2008,"m":[-11.7,-5.2,2.1,7.6,6.0,-9.6,0.7,1.3,-14.8,-16.3,-11.2,2.2],"annual":-41.9},{"year":2009,"m":[-2.6,-5.4,10.7,12.7,3.0,2.9,8.5,1.4,5.8,-3.0,6.0,5.3],"annual":53.5},{"year":2010,"m":[-6.4,4.5,7.7,2.2,-7.4,-6.1,7.2,-5.2,13.1,6.3,-0.3,4.8],"annual":19.2},{"year":2011,"m":[2.9,3.0,-0.5,2.8,-1.3,-2.0,1.6,-5.1,-4.5,10.3,-2.8,-0.8],"annual":2.7},{"year":2012,"m":[8.3,6.3,5.0,-1.1,-7.3,3.6,1.0,4.9,1.0,-5.4,1.1,-0.6],"annual":16.8},{"year":2013,"m":[2.6,0.3,2.9,2.4,3.3,-2.4,6.2,-0.5,4.7,5.0,3.3,3.0],"annual":35.0},{"year":2014,"m":[-1.9,5.0,-2.7,-0.4,4.3,3.0,1.1,4.9,-0.8,2.7,4.3,-2.3],"annual":17.9},{"year":2015,"m":[-2.1,7.0,-2.4,1.9,2.1,-2.5,4.4,-6.9,-2.2,11.2,0.3,-1.5],"annual":8.4},{"year":2016,"m":[-6.8,-1.8,6.7,-3.2,4.2,-2.4,7.1,0.9,2.2,-1.5,0.2,1.1],"annual":5.9},{"year":2017,"m":[5.2,4.2,2.0,2.7,3.7,-2.5,4.1,1.8,-0.2,4.5,1.9,0.5],"annual":31.5},{"year":2018,"m":[8.6,-1.4,-4.0,0.4,5.5,1.1,2.7,5.8,-0.4,-8.7,-0.3,-8.9],"annual":-1.1},{"year":2019,"m":[9.1,2.8,4.0,5.5,-8.4,7.6,2.3,-2.0,0.8,4.3,4.0,3.9],"annual":38.0},{"year":2020,"m":[3.0,-5.9,-7.7,15.2,6.2,6.3,7.4,11.1,-5.7,-3.2,11.0,5.1],"annual":47.6},{"year":2021,"m":[0.3,-0.1,1.4,5.9,-1.3,6.3,2.8,4.2,-5.7,7.9,1.8,1.1],"annual":26.6},{"year":2022,"m":[-8.5,-4.6,4.2,-13.4,-1.7,-9.0,12.6,-5.2,-10.6,4.0,5.5,-9.1],"annual":-33.0},{"year":2023,"m":[10.6,-0.5,9.5,0.5,7.6,6.5,3.8,-1.6,-5.1,-2.1,10.7,5.5],"annual":53.8},{"year":2024,"m":[1.8,5.3,1.2,-4.5,6.3,6.2,-1.6,1.1,2.5,-0.9,5.2,0.4],"annual":24.9},{"year":2025,"m":[2.2,-2.8,-7.7,1.5,9.0,6.3,2.4,0.9,5.4,4.8,-1.6,-0.7],"annual":20.2},{"year":2026,"m":[1.2,-2.3,-4.9,15.6,10.5,-0.2,-6.6,4.2,3.2,-6.7,-4.6,0.7],"annual":8.0}]};
+  var M = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+  var rows = DATA.rows.slice().sort(function(a,b){return b.year-a.year;});
+  var N = rows.length;
+  var winCounts = [];
+  for(var j=0;j<12;j++){var c=0;rows.forEach(function(r){if(r.m[j]>0)c++;});winCounts.push(c);}
+  var winPct = winCounts.map(function(c){return c/N*100;});
+
+  /* 配色：全部取自大类资产排序页现有色系（暖红涨 / 柔和绿跌） */
+  function hex(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];}
+  var NEUTRAL = hex('#faf8f5'), RED_MID = hex('#e98a5b'), RED_DEEP = hex('#c25b5b');
+  var GRN_MID = hex('#9bcbb2'), GRN_DEEP = hex('#3f9e72');
+  function mix(a,b,t){return [0,1,2].map(function(k){return Math.round(a[k]+(b[k]-a[k])*t);});}
+  function rgb(c){return 'rgb('+c[0]+','+c[1]+','+c[2]+')';}
+  function relLum(c){
+    var f=function(v){v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4);};
+    return 0.2126*f(c[0])+0.7152*f(c[1])+0.0722*f(c[2]);
+  }
+  function textOn(c){return relLum(c)<=0.42?'#fff':'#3a3a3a';}
+  function colorOf(v, isAnn){
+    if(Math.abs(v)<0.05) return NEUTRAL;
+    var scale = isAnn ? 55 : 22;
+    var t = Math.pow(Math.min(1, Math.abs(v)/scale), 0.78);
+    if(v>0) return t<=0.45 ? mix(NEUTRAL,RED_MID,t/0.45) : mix(RED_MID,RED_DEEP,(t-0.45)/0.55);
+    return t<=0.5 ? mix(NEUTRAL,GRN_MID,t/0.5) : mix(GRN_MID,GRN_DEEP,(t-0.5)/0.5);
+  }
+  var fmt = function(v){return (v>0?'+':v<0?'\u2212':'')+Math.abs(v).toFixed(1)+'%';};
+
+  var y26 = rows.filter(function(r){return r.year===2026;})[0];
+  var best=0, worst=0;
+  y26.m.forEach(function(v,i){if(v>y26.m[best])best=i;if(v<y26.m[worst])worst=i;});
+  var upMonths = y26.m.filter(function(v){return v>0;}).length;
+
+  var box = document.getElementById('box_rank_ndx');
+  if(!box) return;
+  box.innerHTML =
+    '<div class="ndx-head"><div>' +
+      '<div class="ndx-title">纳指 100 月度回报热力图 · 1986–2026</div>' +
+      '<div class="ndx-sub">1986 年以来。1 月与 5 月上涨概率最高，2 月与 6 月最容易见红（涨红 / 跌绿，沿用本页配色）。</div>' +
+    '</div><div class="ndx-chips">' +
+      '<span class="ndx-chip"><b>NDX</b> 价格回报 · 不含股息</span>' +
+      '<span class="ndx-chip">截至 <b>2026-12-31</b> 收盘 27,264.36</span>' +
+    '</div></div>' +
+    '<div class="ndx-stagewrap"><div class="ndx-stage" id="ndx_stage">' +
+      '<div class="ndx-kpis">' +
+        '<div class="ndx-kpi"><div class="k">2026 年度回报（美元）</div><div class="v '+(y26.annual>=0?'up':'down')+'">'+fmt(y26.annual)+'</div><div class="d">25,249.85 → 27,264.36</div></div>' +
+        '<div class="ndx-kpi"><div class="k">2026 年 12 月</div><div class="v '+(y26.m[11]>=0?'up':'down')+'">'+fmt(y26.m[11])+'</div><div class="d">收官日 −1.06%，全年涨幅收窄至 +8.0%</div></div>' +
+        '<div class="ndx-kpi"><div class="k">2026 最佳月份</div><div class="v up">'+fmt(y26.m[best])+'</div><div class="d">'+(best+1)+' 月 · 全年上涨 '+upMonths+' 个月 / 下跌 '+(12-upMonths)+' 个月</div></div>' +
+        '<div class="ndx-kpi"><div class="k">2026 最差月份</div><div class="v down">'+fmt(y26.m[worst])+'</div><div class="d">'+(worst+1)+' 月 · 全年最深回撤 −19.8%（11/20）</div></div>' +
+      '</div>' +
+      '<div class="ndx-bar">' +
+        '<div class="ndx-seg" id="ndx_seg"><button data-range="all" class="on">全部 1986–2026</button><button data-range="20">近 20 年</button><button data-range="10">近 10 年</button></div>' +
+        '<label class="ndx-chk"><input type="checkbox" id="ndx_showwin" checked>显示「上涨概率」行</label>' +
+        '<span class="ndx-hint">悬停查看单月 · 点击年份查看全年分布</span>' +
+      '</div>' +
+      '<div class="ndx-legend"><span class="lbl">−10%</span><span class="ndx-grad" id="ndx_grad"></span><span class="lbl">+10%</span>' +
+        '<span>月度色阶（年度列使用更宽色阶 ±55%）</span></div>' +
+      '<div class="ndx-grid" id="ndx_grid"></div>' +
+      '<div class="ndx-detail" id="ndx_detail"><div><div class="dyear" id="ndx_dyear"></div><div class="dval" id="ndx_dval"></div>' +
+        '<div class="dmeta" id="ndx_dmeta"></div></div><div class="dright"><span class="cap">月度回报（%）</span><div class="bars" id="ndx_bars"></div></div></div>' +
+    '</div></div>' +
+    '<div class="ndx-foot"><b>数据口径：</b>纳斯达克 100 指数（NDX）美元价格回报，月度＝月末收盘/上月末收盘−1，年度＝年末收盘/上年末收盘−1；2026-12-31 收盘 27,264.36（12 月 +0.7%、全年 +8.0%）。' +
+      '与上方大类资产排序表的「NASDAQ」列不同：排序表为纳斯达克综指、人民币计价（乘 USDCNY），故 2026 年约 −0.7%。' +
+      '<b>上涨概率：</b>1986–2026 共 41 年中该月收涨年份占比。<b>来源：</b>Nasdaq 官方指数历史（indexes.nasdaq.com）。</div>';
+
+  var tip = document.createElement('div'); tip.id='ndx_tip'; document.body.appendChild(tip);
+  var grid = document.getElementById('ndx_grid');
+  var stops=[];
+  for(var v=-10;v<=10;v+=0.5){stops.push(rgb(colorOf(v,false))+' '+((v+10)/20*100)+'%');}
+  document.getElementById('ndx_grad').style.background='linear-gradient(90deg,'+stops.join(',')+')';
+
+  var h = '<div class="ndx-row head"><div class="hd yr">年份</div>' +
+    M.map(function(m){return '<div class="hd">'+m+'</div>';}).join('') + '<div class="hd">年度</div></div>';
+  h += '<div class="ndx-row winrow" id="ndx_winrow"><div class="lbl">上涨概率</div>';
+  for(var j=0;j<12;j++){
+    var p=winPct[j];
+    var col = p>=60?'#c25b5b':(p<50?'#3f9e72':'#2f2b28');
+    h += '<div class="p" style="color:'+col+'" title="'+M[j]+'：41 年中上涨 '+winCounts[j]+' 次">'+Math.floor(p+0.5)+'%</div>';
+  }
+  h += '<div class="p"></div></div>';
+  rows.forEach(function(r){
+    h += '<div class="ndx-row year" data-year="'+r.year+'" tabindex="0" role="button" aria-label="'+r.year+' 年"><div class="yr">'+r.year+'</div>';
+    r.m.forEach(function(v,j){
+      var c=colorOf(v,false);
+      h += '<button class="ndx-cell" type="button" data-y="'+r.year+'" data-j="'+j+'" data-v="'+v+'" data-ann="0" style="background:'+rgb(c)+';color:'+textOn(c)+'">'+fmt(v)+'</button>';
+    });
+    var ca=colorOf(r.annual,true);
+    h += '<button class="ndx-cell ann" type="button" data-y="'+r.year+'" data-j="12" data-v="'+r.annual+'" data-ann="1" style="background:'+rgb(ca)+';color:'+textOn(ca)+'">'+fmt(r.annual)+'</button></div>';
+  });
+  grid.innerHTML = h;
+
+  function placeTip(e){
+    var pad=14, w=tip.offsetWidth, hh=tip.offsetHeight;
+    var x=e.clientX+pad, y=e.clientY+pad;
+    if(x+w>window.innerWidth-8) x=e.clientX-w-pad;
+    if(y+hh>window.innerHeight-8) y=e.clientY-hh-pad;
+    tip.style.left=Math.max(8,x)+'px'; tip.style.top=Math.max(8,y)+'px';
+  }
+  function enterCell(ev){
+    var c=ev.currentTarget, y=+c.getAttribute('data-y'), j=+c.getAttribute('data-j'), v=+c.getAttribute('data-v');
+    var r=rows.filter(function(x){return x.year===y;})[0];
+    var t1,t3;
+    if(j===12){ t1=y+' 年 · 全年'; t3='12 个月中上涨 '+r.m.filter(function(x){return x>0;}).length+' 个月 · 点击查看全年分布'; }
+    else { t1=y+' 年 '+M[j]; t3='1986–2026 该月上涨概率 '+Math.floor(winPct[j]+0.5)+'%（'+winCounts[j]+'/41）'; }
+    tip.innerHTML='<div class="t1">'+t1+'</div><div class="t2" style="color:'+(v>=0?'#f6b48f':'#9bcbb2')+'">'+fmt(v)+'</div><div class="t3">'+t3+'</div>';
+    tip.classList.add('show'); placeTip(ev);
+    grid.querySelectorAll('.ndx-cell.hot').forEach(function(x){x.classList.remove('hot');});
+    grid.querySelectorAll('.ndx-cell.colhl').forEach(function(x){x.classList.remove('colhl');});
+    c.classList.add('hot');
+    grid.querySelectorAll('.ndx-cell[data-j="'+j+'"]').forEach(function(x){x.classList.add('colhl');});
+  }
+  function leaveCell(){
+    tip.classList.remove('show');
+    grid.querySelectorAll('.ndx-cell.hot').forEach(function(x){x.classList.remove('hot');});
+    grid.querySelectorAll('.ndx-cell.colhl').forEach(function(x){x.classList.remove('colhl');});
+  }
+  grid.addEventListener('pointerover',function(e){
+    var c=e.target.closest('.ndx-cell'); if(c) enterCell({currentTarget:c,clientX:e.clientX,clientY:e.clientY});
+  });
+  grid.addEventListener('pointermove',function(e){if(e.target.closest('.ndx-cell'))placeTip(e);});
+  grid.addEventListener('pointerout',function(e){
+    var c=e.target.closest('.ndx-cell'); if(c && !c.contains(e.relatedTarget)) leaveCell();
+  });
+  function selectYear(y){
+    grid.querySelectorAll('.ndx-row.year').forEach(function(el){el.classList.toggle('selected',+el.getAttribute('data-year')===y);});
+    var r=rows.filter(function(x){return x.year===y;})[0];
+    var up=r.m.filter(function(v){return v>0;}).length, bi=0, wi=0;
+    r.m.forEach(function(v,i){if(v>r.m[bi])bi=i;if(v<r.m[wi])wi=i;});
+    document.getElementById('ndx_dyear').textContent=y+' 年 · 全年表现';
+    var dv=document.getElementById('ndx_dval'); dv.textContent=fmt(r.annual); dv.className='dval '+(r.annual>=0?'up':'down');
+    var avg=r.m.reduce(function(a,b){return a+b;},0)/12;
+    var srt=r.m.slice().sort(function(a,b){return a-b;});
+    document.getElementById('ndx_dmeta').innerHTML=
+      '上涨 <b>'+up+'</b> 个月 · 下跌 <b>'+(12-up)+'</b> 个月<br>'+
+      '最佳 <b>'+M[bi]+' '+fmt(r.m[bi])+'</b> ｜ 最差 <b>'+M[wi]+' '+fmt(r.m[wi])+'</b><br>'+
+      '月均 <b>'+fmt(avg)+'</b> · 月度中位数 <b>'+fmt((srt[5]+srt[6])/2)+'</b>';
+    var maxAbs=Math.max.apply(null,r.m.map(function(v){return Math.abs(v);}).concat([1]));
+    var bh='';
+    r.m.forEach(function(v,i){
+      var hp=Math.max(0.8,Math.abs(v)/maxAbs*34), pos=v>=0;
+      bh += '<div class="slot"><div class="b '+(pos?'pos':'neg')+'" style="height:'+hp+'%"></div>'+
+        '<div class="bv" style="'+(pos?'bottom:calc(50% + '+hp+'% + 1px)':'top:calc(50% + '+hp+'% + 1px)')+'">'+fmt(v)+'</div>'+
+        '<div class="bl">'+(i+1)+'月</div></div>';
+    });
+    document.getElementById('ndx_bars').innerHTML=bh;
+  }
+  grid.addEventListener('click',function(e){
+    var row=e.target.closest('.ndx-row.year'); if(row) selectYear(+row.getAttribute('data-year'));
+  });
+  grid.addEventListener('keydown',function(e){
+    if(e.key==='Enter'||e.key===' '){var row=e.target.closest('.ndx-row.year'); if(row){e.preventDefault();selectYear(+row.getAttribute('data-year'));}}
+  });
+  document.getElementById('ndx_seg').addEventListener('click',function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    document.querySelectorAll('#ndx_seg button').forEach(function(x){x.classList.toggle('on',x===b);});
+    var n=b.getAttribute('data-range')==='all'?999:+b.getAttribute('data-range');
+    grid.querySelectorAll('.ndx-row.year').forEach(function(el,i){el.classList.toggle('hidden',i>=n);});
+  });
+  document.getElementById('ndx_showwin').addEventListener('change',function(e){
+    document.getElementById('ndx_winrow').style.display=e.target.checked?'':'none';
+  });
+  window.addEventListener('scroll',function(){tip.classList.remove('show');},{passive:true});
+  selectYear(2026);
+
+  var stage=document.getElementById('ndx_stage'), wrap=box.querySelector('.ndx-stagewrap');
+  function fit(){
+    if(box.style.display==='none' || !wrap.clientWidth) return;
+    var avail=wrap.clientWidth;
+    var s=Math.min(1.25, avail/1180);
+    stage.style.zoom=s;
+    if(typeof stage.style.zoom==='undefined'){
+      stage.style.transform='scale('+s+')';
+      stage.style.width='1180px';
+      wrap.style.height=stage.offsetHeight*s+'px';
+    }
+  }
+  window.__ndxHeatmapFit = fit;
+  window.addEventListener('resize',fit);
+  if(window.ResizeObserver) new ResizeObserver(fit).observe(wrap);
+  fit();
+})();
+</script>
+<!-- NDX_TAB_HEATMAP_END -->
 </body>
 </html>
