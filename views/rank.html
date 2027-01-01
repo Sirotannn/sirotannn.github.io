@@ -136,6 +136,21 @@ footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-si
 #ndx_tip .t1{font-weight:700} #ndx_tip .t2{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;margin:1px 0}
 #ndx_tip .t3{color:#d8d2c8;font-size:11px}
 #box_rank_ndx .ndx-foot{margin-top:12px;font-size:11.5px;color:var(--sub);line-height:1.8}
+/* 等比缩放回退容器（iOS Safari 等不支持 CSS zoom 时启用） */
+.__fit_scale_wrap{display:block;flex:none;position:relative}
+@media(max-width:640px){
+  .wrap{padding:12px 8px 36px}
+  header{padding:16px 14px;border-radius:10px}
+  header h1{font-size:19px;line-height:1.35}
+  .legend{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
+  .chip{font-size:11px;padding:5px 7px}
+  .chip span{font-size:10px}
+  h2.sec{font-size:14px;margin:18px 0 8px}
+  .tblbox{padding:8px;border-radius:8px}
+  #box_rank_ndx{padding:12px 10px}
+  #box_rank_ndx .ndx-title{font-size:19px}
+  #box_rank_ndx .ndx-stagewrap{justify-content:flex-start}
+}
 </style>
 <!-- NDX_TAB_CSS_END -->
 </style>
@@ -290,7 +305,7 @@ function updateMonthNote(){
   if(!note) return;
   var t = '';
   if(AM.partial_month) t += '*' + AM.partial_month + '为未完月（截至 ' + AM.as_of + '）；';
-  t += '月视图含 17 类资产；纳指100(NDX) 为人民币价格回报（NDX 美元月度 × USDCNY）。其余 16 类为代理源自算口径，与年表存在少量差异，适合看月度节奏。';
+  /* 月视图口径说明已收进标题旁 ⓘ 悬浮提示，正文不再常驻长段文字 */
   note.textContent = t;
 }
 
@@ -324,21 +339,44 @@ function showMonthTab(){
   }, 60);
 }
 
-/* ===== 自适应缩放：年表 / 月表均按容器宽度 + 可视高度完整装入，不裁切列与行 ===== */
+/* ===== 自适应缩放：年表 / 月表按容器宽度等比完整装入，兼容不支持 CSS zoom 的 iOS Safari ===== */
+function __fitScaleEl(el, s){
+  el.style.transform = ''; el.style.zoom = '';
+  var baseW = el.offsetWidth, baseH = el.offsetHeight;
+  if(!baseW) return;
+  s = Math.max(0.12, Math.min(1.25, s));
+  el.style.zoom = s.toFixed(4);
+  var cs = getComputedStyle(el).zoom;
+  var ok = cs && cs !== '1' && Math.abs(parseFloat(cs) - s) < 0.01
+        && Math.abs(el.getBoundingClientRect().width / baseW - s) < 0.06;
+  var wrap = el.parentNode;
+  if(wrap && wrap.classList && wrap.classList.contains('__fit_scale_wrap')){
+    wrap.style.width = ''; wrap.style.height = '';
+  }
+  if(ok) return;
+  el.style.zoom = '';
+  if(!wrap || !wrap.classList || !wrap.classList.contains('__fit_scale_wrap')){
+    wrap = document.createElement('div');
+    wrap.className = '__fit_scale_wrap';
+    el.parentNode.insertBefore(wrap, el);
+    wrap.appendChild(el);
+  }
+  wrap.style.width = Math.ceil(baseW * s) + 'px';
+  wrap.style.height = Math.ceil(baseH * s) + 'px';
+  el.style.transformOrigin = 'top left';
+  el.style.transform = 'scale(' + s.toFixed(4) + ')';
+}
 function fitTables(){
   document.querySelectorAll('.tblbox').forEach(function(box){
     var tb = box.querySelector('table');
-    if(!tb) return;
-    tb.style.zoom = '';
+    if(tb){ tb.style.zoom = ''; tb.style.transform = ''; }
     if(box.style.display === 'none' || box.offsetWidth === 0) return;
-    var availW = box.clientWidth - 28;
-    var naturalW = tb.scrollWidth;
-    var naturalH = tb.getBoundingClientRect().height;
-    var availH = Math.max(320, window.innerHeight - 80);
-    var z = 1;
-    if(naturalW > availW && availW > 0) z = Math.min(z, availW / naturalW);
-    if(naturalH > availH && availH > 0) z = Math.min(z, availH / naturalH);
-    if(z < 0.999) tb.style.zoom = Math.max(0.32, z).toFixed(4);
+    var cs = getComputedStyle(box);
+    var pad = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0) + 2;
+    var availW = Math.max(80, box.clientWidth - pad);
+    var naturalW = tb ? (tb.offsetWidth || tb.scrollWidth) : 0;
+    if(!tb || naturalW <= availW) return;
+    __fitScaleEl(tb, availW / naturalW);
   });
 }
 function _initRank(){
@@ -420,7 +458,7 @@ window.addEventListener('resize', function(){ setTimeout(fitTables, 30); });
 </header>
 
 <h2 class="sec">资产图例（括号内为 2006-2026 年化收益 / 年化波动，右上角数字＝夺冠次数）<button type="button" class="info-mark" data-tip="tip_hint_1" aria-label="口径与数据说明" title="口径与数据说明">ⓘ</button></h2>
-<div class="info-tip" id="tip_hint_1" role="tooltip">单位：美国各类指数（NASDAQ、标普500、纳指100 等）均以人民币计价，即美元指数 × 当期 USDCNY 换算；仅「纳指100热力图」标签内的 NDX 为美元口径。其余资产同为人民币计价、全收益（纳指100 为人民币价格回报，不含股息）。夺冠次数＝21 个年度（含 2026 列）17 类资产中排名第一的次数。</div>
+<div class="info-tip" id="tip_hint_1" role="tooltip">单位：美国各类指数（NASDAQ、标普500、纳指100 等）均以人民币计价，即美元指数 × 当期 USDCNY 换算；仅「纳指100热力图」标签内的 NDX 为美元口径。其余资产同为人民币计价、全收益（纳指100 为人民币价格回报，不含股息）。夺冠次数＝21 个年度（含 2026 列）17 类资产中排名第一的次数。<br>月视图含 17 类资产；纳指100(NDX) 为人民币价格回报（NDX 美元月度 × USDCNY），其余 16 类为代理源自算口径，与年表存在少量差异，适合看月度节奏。</div>
 <div class="legend"><div class="chip" data-asset="A股中证500"><i style="background:#e58c9b"></i><b>中证500</b><span>10.2% / 30.5%</span><em title="21个年度中排名第一的次数">×4</em></div><div class="chip" data-asset="高收益债"><i style="background:#ecdfc9"></i><b>高收益债</b><span>5.1% / 2.9%</span><em title="21个年度中排名第一的次数">×1</em></div><div class="chip" data-asset="黄金"><i style="background:#e98a5b"></i><b>黄金</b><span>9.4% / 16.0%</span><em title="21个年度中排名第一的次数">×2</em></div><div class="chip" data-asset="原油"><i style="background:#55708a"></i><b>原油</b><span>2.8% / 37.2%</span><em title="21个年度中排名第一的次数">×5</em></div><div class="chip" data-asset="港股"><i style="background:#d6a45e"></i><b>港股</b><span>4.0% / 20.1%</span><em title="21个年度中排名第一的次数">×2</em></div><div class="chip" data-asset="纳指100(NDX)"><i style="background:#729c8b"></i><b>纳指100</b><span>13.3% / 23.8%</span><em title="21个年度中排名第一的次数">×3</em></div><div class="chip" data-asset="NASDAQ"><i style="background:#7b9cc8"></i><b>NASDAQ</b><span>11.9% / 17.3%</span><em title="21个年度中排名第一的次数">×2</em></div><div class="chip" data-asset="可转债"><i style="background:#c9c3bc"></i><b>可转债</b><span>6.4% / 20.3%</span><em title="21个年度中排名第一的次数">×1</em></div><div class="chip" data-asset="利率债"><i style="background:#f2efea"></i><b>利率债</b><span>4.2% / 2.7%</span><em title="21个年度中排名第一的次数">×1</em></div><div class="chip" data-asset="A股沪深300"><i style="background:#c25b5b"></i><b>沪深300</b><span>7.9% / 26.4%</span><em title="21个年度中排名第一的次数">×0</em></div><div class="chip" data-asset="新兴股市"><i style="background:#f9dfa8"></i><b>新兴股市</b><span>7.0% / 19.8%</span><em title="21个年度中排名第一的次数">×0</em></div><div class="chip" data-asset="标普500"><i style="background:#a8c4e0"></i><b>标普500</b><span>9.5% / 14.4%</span><em title="21个年度中排名第一的次数">×0</em></div><div class="chip" data-asset="商品综合"><i style="background:#dbe3ee"></i><b>商品综合</b><span>5.1% / 15.6%</span><em title="21个年度中排名第一的次数">×0</em></div><div class="chip" data-asset="现金"><i style="background:#e3ded7"></i><b>现金</b><span>3.2% / 2.2%</span><em title="21个年度中排名第一的次数">×0</em></div><div class="chip" data-asset="发达股市"><i style="background:#84b4c6"></i><b>发达股市</b><span>8.2% / 14.8%</span><em title="21个年度中排名第一的次数">×0</em></div><div class="chip" data-asset="USDCNY"><i style="background:#e2b595"></i><b>USDCNY</b><span>-0.9% / 3.4%</span><em title="21个年度中排名第一的次数">×0</em></div><div class="chip" data-asset="全球债券"><i style="background:#d4cfc8"></i><b>全球债券</b><span>0.8% / 5.5%</span><em title="21个年度中排名第一的次数">×0</em></div></div>
 
 <h2 class="sec">排序总表：每一列是一个年度，从 Rank 1（当年最佳）排到 Rank 17（最差）</h2>
@@ -692,13 +730,27 @@ function showNdxTab(){
   function fit(){
     if(box.style.display==='none' || !wrap.clientWidth) return;
     var avail=wrap.clientWidth;
-    var s=Math.min(1.25, avail/1180);
-    stage.style.zoom=s;
-    if(typeof stage.style.zoom==='undefined'){
-      stage.style.transform='scale('+s+')';
-      stage.style.width='1180px';
-      wrap.style.height=stage.offsetHeight*s+'px';
+    var s=Math.min(1.25, Math.max(0.12, avail/1180));
+    stage.style.transform=''; stage.style.zoom='';
+    var baseH=stage.offsetHeight;
+    stage.style.zoom=s.toFixed(4);
+    var cs=getComputedStyle(stage).zoom;
+    var ok=cs && cs!=='1' && Math.abs(parseFloat(cs)-s)<0.01
+        && Math.abs(stage.getBoundingClientRect().width/1180-s)<0.06;
+    var host=stage.parentNode;
+    if(host && host.classList && host.classList.contains('__fit_scale_wrap')){
+      host.style.width=''; host.style.height='';
     }
+    if(ok) return;
+    stage.style.zoom='';
+    if(!host || !host.classList || !host.classList.contains('__fit_scale_wrap')){
+      host=document.createElement('div'); host.className='__fit_scale_wrap';
+      stage.parentNode.insertBefore(host, stage); host.appendChild(stage);
+    }
+    host.style.width=Math.ceil(1180*s)+'px';
+    host.style.height=Math.ceil(baseH*s)+'px';
+    stage.style.transformOrigin='top left';
+    stage.style.transform='scale('+s.toFixed(4)+')';
   }
   window.__ndxHeatmapFit = fit;
   window.addEventListener('resize',fit);
