@@ -2,8 +2,8 @@
  "as_of": "2026-12-31",
  "market_as_of": "2026-12-31",
  "broad_family_as_of": "2026-12-31",
- "data_commit": "cba7c65ce8619fbb8cfe912c61e475544f14ac85",
- "generated": "2027-01-01 11:33:02",
+ "data_commit": "01f5cdc25abe5e35e7f588760a3ff1a8f1048ed2",
+ "generated": "2027-01-01 11:46:12",
  "files": [
   "index.html",
   "app.html",
