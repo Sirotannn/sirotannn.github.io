@@ -2,8 +2,8 @@
  "as_of": "2026-12-31",
  "market_as_of": "2026-12-31",
  "broad_family_as_of": "2026-12-31",
- "data_commit": "01f5cdc25abe5e35e7f588760a3ff1a8f1048ed2",
- "generated": "2027-01-01 11:46:12",
+ "data_commit": "8553742785013cf40e9ee498e658aab36e7c0604",
+ "generated": "2027-01-02 09:01:00",
  "files": [
   "index.html",
   "app.html",
@@ -12,10 +12,12 @@
   "data/public_ohlc.json",
   "data/public_data.json",
   "data/fz19.json",
+  "views/rank.html.bak_ndxtab",
   "views/fz19.html",
   "views/rank.html",
   "views/journal.html",
   "views/dashboard.html",
+  "views/rank.html.bak_20270101",
   "views/broad_family.html",
   "assets/lightweight-charts.js",
   "assets/chart.umd.min.js"
